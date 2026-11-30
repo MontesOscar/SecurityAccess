@@ -29,6 +29,7 @@ class _UsuariosPageState extends State<UsuariosPage> {
     _viewModel = UsuariosViewModel(
       consultar: dependencias.consultarUsuarios,
       cambiarEstado: dependencias.cambiarEstadoUsuario,
+      responsable: dependencias.session.usuario,
     );
     _viewModel!.cargar();
   }

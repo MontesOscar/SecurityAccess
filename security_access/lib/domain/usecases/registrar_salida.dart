@@ -4,6 +4,7 @@ import 'package:security_access/domain/entities/usuario.dart';
 import 'package:security_access/domain/entities/visita.dart';
 import 'package:security_access/domain/repositories/invitacion_repository.dart';
 import 'package:security_access/domain/usecases/notificar_evento_visita.dart';
+import 'package:security_access/domain/usecases/registrar_auditoria.dart';
 import 'package:security_access/domain/usecases/resultado_registrar_salida.dart';
 
 class RegistrarSalida {
@@ -11,12 +12,14 @@ class RegistrarSalida {
     this._repositorio, {
     DateTime Function()? ahora,
     NotificarEventoVisita? notificar,
+    this.auditoria,
   }) : _ahora = ahora ?? DateTime.now,
        _notificar = notificar;
 
   final InvitacionRepository _repositorio;
   final DateTime Function() _ahora;
   final NotificarEventoVisita? _notificar;
+  final RegistrarAuditoria? auditoria;
 
   static const sinEntrada = 'No hay registro de entrada';
   static const yaCompletada = 'La visita ya fue completada';
@@ -134,6 +137,12 @@ class RegistrarSalida {
       }
     }
     await _notificar?.salida(cerrada);
+    await auditoria?.anotar(
+      usuario: guardia,
+      operacion: 'Registrar salida',
+      vivienda: cerrada.viviendaNumero,
+      resultado: RegistrarAuditoria.correcto,
+    );
     return SalidaRegistrada(cerrada);
   }
 }

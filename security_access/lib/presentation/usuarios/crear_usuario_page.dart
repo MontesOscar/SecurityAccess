@@ -30,6 +30,7 @@ class _CrearUsuarioPageState extends State<CrearUsuarioPage> {
     _viewModel = CrearUsuarioViewModel(
       crear: dependencias.crearUsuario,
       listarViviendas: dependencias.listarViviendasDisponibles,
+      responsable: dependencias.session.usuario,
     );
     _viewModel!.cargar();
   }

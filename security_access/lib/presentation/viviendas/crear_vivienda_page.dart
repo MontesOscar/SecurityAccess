@@ -23,6 +23,7 @@ class _CrearViviendaPageState extends State<CrearViviendaPage> {
     super.didChangeDependencies();
     _viewModel ??= CrearViviendaViewModel(
       DependenciasApp.of(context).crearVivienda,
+      responsable: DependenciasApp.of(context).session.usuario,
     );
   }
 

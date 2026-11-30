@@ -1,13 +1,16 @@
 import 'package:security_access/domain/entities/rol_usuario.dart';
+import 'package:security_access/domain/entities/usuario.dart';
 import 'package:security_access/domain/repositories/auth_repository.dart';
 import 'package:security_access/domain/usecases/asignacion_vivienda.dart';
+import 'package:security_access/domain/usecases/registrar_auditoria.dart';
 import 'package:security_access/domain/usecases/resultado_editar_usuario.dart';
 
 class EditarUsuario {
-  const EditarUsuario(this._usuarios, this._asignacion);
+  const EditarUsuario(this._usuarios, this._asignacion, {this.auditoria});
 
   final AuthRepository _usuarios;
   final AsignacionVivienda _asignacion;
+  final RegistrarAuditoria? auditoria;
 
   Future<ResultadoEditarUsuario> call({
     required String id,
@@ -16,6 +19,7 @@ class EditarUsuario {
     required RolUsuario rol,
     String? viviendaId,
     required bool confirmarCambioVivienda,
+    Usuario? responsable,
   }) async {
     final actual = await _usuarios.buscarPorId(id);
     if (actual == null) {
@@ -70,6 +74,12 @@ class EditarUsuario {
       limpiarVivienda: true,
     );
     await _usuarios.actualizar(actualizado);
+    await auditoria?.anotar(
+      usuario: responsable,
+      operacion: 'Editar usuario',
+      vivienda: actualizado.viviendaNumero ?? '',
+      resultado: RegistrarAuditoria.correcto,
+    );
     return UsuarioActualizado(actualizado);
   }
 

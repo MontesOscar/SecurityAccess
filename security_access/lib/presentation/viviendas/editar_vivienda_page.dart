@@ -33,6 +33,7 @@ class _EditarViviendaPageState extends State<EditarViviendaPage> {
     _viewModel ??= EditarViviendaViewModel(
       editar: DependenciasApp.of(context).editarVivienda,
       vivienda: widget.vivienda,
+      responsable: DependenciasApp.of(context).session.usuario,
     );
   }
 

@@ -42,10 +42,15 @@ class UsuariosState {
 }
 
 class UsuariosViewModel extends ChangeNotifier {
-  UsuariosViewModel({required this._consultar, required this._cambiarEstado});
+  UsuariosViewModel({
+    required this._consultar,
+    required this._cambiarEstado,
+    this.responsable,
+  });
 
   final ConsultarUsuarios _consultar;
   final CambiarEstadoUsuario _cambiarEstado;
+  final Usuario? responsable;
   UsuariosState state = const UsuariosState();
 
   static const desactivado = 'Usuario desactivado correctamente';
@@ -80,7 +85,11 @@ class UsuariosViewModel extends ChangeNotifier {
     required bool activar,
     required String mensaje,
   }) async {
-    final resultado = await _cambiarEstado(id: id, activar: activar);
+    final resultado = await _cambiarEstado(
+      id: id,
+      activar: activar,
+      responsable: responsable,
+    );
     if (resultado is! EstadoUsuarioActualizado) {
       return null;
     }

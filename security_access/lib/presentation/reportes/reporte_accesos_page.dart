@@ -3,8 +3,10 @@ import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/domain/entities/estado_visita.dart';
 import 'package:security_access/domain/entities/fila_reporte_acceso.dart';
 import 'package:security_access/domain/usecases/consultar_reporte_accesos.dart';
+import 'package:security_access/domain/usecases/exportar_reporte_csv.dart';
 import 'package:security_access/presentation/comun/fecha_hora.dart';
 import 'package:security_access/presentation/comun/mostrar_aviso.dart';
+import 'package:security_access/presentation/reportes/descargar_csv.dart';
 
 class ReporteAccesosPage extends StatefulWidget {
   const ReporteAccesosPage({super.key});
@@ -104,6 +106,12 @@ class _ReporteAccesosPageState extends State<ReporteAccesosPage> {
             onPressed: _cargar,
             child: const Text('Filtrar'),
           ),
+          const SizedBox(height: 12),
+          OutlinedButton(
+            key: const Key('boton-exportar-csv'),
+            onPressed: _exportar,
+            child: const Text('Exportar CSV'),
+          ),
           const SizedBox(height: 16),
           if (_filas.isEmpty)
             const Text('No hay accesos para mostrar.')
@@ -134,6 +142,46 @@ class _ReporteAccesosPageState extends State<ReporteAccesosPage> {
       return;
     }
     setState(() => _filas = filas);
+  }
+
+  Future<void> _exportar() async {
+    final desde = _fecha(_desde.text);
+    final hasta = _fecha(_hasta.text);
+    if ((_desde.text.trim().isNotEmpty && desde == null) ||
+        (_hasta.text.trim().isNotEmpty && hasta == null)) {
+      if (mounted) {
+        mostrarAviso(context, 'La fecha no es válida');
+      }
+      return;
+    }
+    final administrador = DependenciasApp.of(context).session.usuario;
+    if (administrador == null) {
+      return;
+    }
+    final resultado = await DependenciasApp.of(context).exportarReporteCsv(
+      administrador: administrador,
+      desde: desde,
+      hasta: hasta,
+      vivienda: _vivienda.text,
+      estado: _estado,
+    );
+    if (!mounted) {
+      return;
+    }
+    switch (resultado) {
+      case ExportacionLista(:final nombre, :final contenido):
+        await descargarCsv(nombre: nombre, contenido: contenido);
+        if (mounted) {
+          mostrarAviso(context, ExportacionLista.mensaje);
+        }
+      case ExportacionVacia():
+        mostrarAviso(context, ExportacionVacia.mensaje);
+      case ExportacionNoAutorizada():
+        mostrarAviso(
+          context,
+          'Solo un administrador puede exportar el reporte',
+        );
+    }
   }
 
   DateTime? _fecha(String texto) {

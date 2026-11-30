@@ -1,15 +1,21 @@
 import 'package:flutter/foundation.dart';
 import 'package:security_access/domain/entities/estado_vivienda.dart';
+import 'package:security_access/domain/entities/usuario.dart';
 import 'package:security_access/domain/usecases/cambiar_estado_vivienda.dart';
 import 'package:security_access/domain/usecases/consultar_viviendas.dart';
 import 'package:security_access/domain/usecases/resultado_cambio_estado_vivienda.dart';
 import 'package:security_access/presentation/viviendas/viviendas_state.dart';
 
 class ViviendasViewModel extends ChangeNotifier {
-  ViviendasViewModel({required this._consultar, required this._cambiarEstado});
+  ViviendasViewModel({
+    required this._consultar,
+    required this._cambiarEstado,
+    this.responsable,
+  });
 
   final ConsultarViviendas _consultar;
   final CambiarEstadoVivienda _cambiarEstado;
+  final Usuario? responsable;
 
   ViviendasState state = const ViviendasState();
 
@@ -48,7 +54,11 @@ class ViviendasViewModel extends ChangeNotifier {
     required bool activar,
     required String mensaje,
   }) async {
-    final resultado = await _cambiarEstado(id: id, activar: activar);
+    final resultado = await _cambiarEstado(
+      id: id,
+      activar: activar,
+      responsable: responsable,
+    );
     if (resultado is! EstadoViviendaActualizado) {
       return null;
     }

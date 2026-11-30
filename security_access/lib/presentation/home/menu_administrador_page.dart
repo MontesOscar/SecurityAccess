@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:security_access/presentation/auditoria/auditoria_page.dart';
 import 'package:security_access/presentation/home/menu_rol_page.dart';
 import 'package:security_access/presentation/reportes/reporte_accesos_page.dart';
 import 'package:security_access/presentation/usuarios/usuarios_page.dart';
@@ -34,6 +35,18 @@ class MenuAdministradorPage extends StatelessWidget {
             Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (context) => const UsuariosPage(),
+              ),
+            );
+          },
+        ),
+        MenuAccion(
+          key: const Key('abrir-auditoria'),
+          etiqueta: 'Auditoría',
+          icono: Icons.fact_check_outlined,
+          alPresionar: (context) {
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => const AuditoriaPage(),
               ),
             );
           },
