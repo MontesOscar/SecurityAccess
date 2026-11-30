@@ -41,6 +41,7 @@ class _EditarUsuarioPageState extends State<EditarUsuarioPage> {
       editar: dependencias.editarUsuario,
       listarViviendas: dependencias.listarViviendasDisponibles,
       usuario: widget.usuario,
+      responsable: dependencias.session.usuario,
     );
     _viewModel!.cargar();
   }

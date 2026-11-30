@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:security_access/domain/entities/usuario.dart';
 import 'package:security_access/presentation/comun/validacion_formulario.dart';
 import 'package:security_access/domain/usecases/crear_vivienda.dart';
 import 'package:security_access/domain/usecases/resultado_crear_vivienda.dart';
@@ -38,9 +39,10 @@ class CrearViviendaState {
 }
 
 class CrearViviendaViewModel extends ChangeNotifier {
-  CrearViviendaViewModel(this._crear);
+  CrearViviendaViewModel(this._crear, {this.responsable});
 
   final CrearVivienda _crear;
+  final Usuario? responsable;
   CrearViviendaState state = const CrearViviendaState();
 
   static const yaRegistrada = 'La vivienda ya está registrada';
@@ -99,7 +101,11 @@ class CrearViviendaViewModel extends ChangeNotifier {
     );
     notifyListeners();
 
-    final resultado = await _crear(numero: numero, direccion: direccion);
+    final resultado = await _crear(
+      numero: numero,
+      direccion: direccion,
+      responsable: responsable,
+    );
     switch (resultado) {
       case ViviendaCreada():
         return true;

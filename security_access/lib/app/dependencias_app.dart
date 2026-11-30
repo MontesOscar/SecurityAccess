@@ -7,6 +7,7 @@ import 'package:security_access/domain/usecases/cancelar_invitacion.dart';
 import 'package:security_access/domain/usecases/cerrar_sesion.dart';
 import 'package:security_access/domain/usecases/consultar_historial_visitas.dart';
 import 'package:security_access/domain/usecases/consultar_invitaciones.dart';
+import 'package:security_access/domain/usecases/consultar_auditoria.dart';
 import 'package:security_access/domain/usecases/consultar_notificaciones.dart';
 import 'package:security_access/domain/usecases/consultar_reporte_accesos.dart';
 import 'package:security_access/domain/usecases/consultar_usuarios.dart';
@@ -17,6 +18,7 @@ import 'package:security_access/domain/usecases/crear_usuario.dart';
 import 'package:security_access/domain/usecases/crear_vivienda.dart';
 import 'package:security_access/domain/usecases/editar_usuario.dart';
 import 'package:security_access/domain/usecases/editar_vivienda.dart';
+import 'package:security_access/domain/usecases/exportar_reporte_csv.dart';
 import 'package:security_access/domain/usecases/iniciar_sesion.dart';
 import 'package:security_access/domain/usecases/leer_qr.dart';
 import 'package:security_access/domain/usecases/listar_viviendas_disponibles.dart';
@@ -57,6 +59,8 @@ class Dependencias {
     required this.recuperarContrasena,
     required this.consultarNotificaciones,
     required this.consultarReporteAccesos,
+    required this.exportarReporteCsv,
+    required this.consultarAuditoria,
     this.inactividad = const Duration(minutes: 15),
   });
 
@@ -88,6 +92,8 @@ class Dependencias {
   final RecuperarContrasena recuperarContrasena;
   final ConsultarNotificaciones consultarNotificaciones;
   final ConsultarReporteAccesos consultarReporteAccesos;
+  final ExportarReporteCsv exportarReporteCsv;
+  final ConsultarAuditoria consultarAuditoria;
   final Duration inactividad;
 }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:security_access/domain/entities/usuario.dart';
 import 'package:security_access/domain/entities/vivienda.dart';
 import 'package:security_access/domain/usecases/editar_vivienda.dart';
 import 'package:security_access/domain/usecases/resultado_editar_vivienda.dart';
@@ -33,10 +34,15 @@ class EditarViviendaState {
 }
 
 class EditarViviendaViewModel extends ChangeNotifier {
-  EditarViviendaViewModel({required this._editar, required this.vivienda});
+  EditarViviendaViewModel({
+    required this._editar,
+    required this.vivienda,
+    this.responsable,
+  });
 
   final EditarVivienda _editar;
   final Vivienda vivienda;
+  final Usuario? responsable;
   EditarViviendaState state = const EditarViviendaState();
 
   void corregirDireccion() {
@@ -80,6 +86,7 @@ class EditarViviendaViewModel extends ChangeNotifier {
       residenteId: vivienda.residenteId,
       residenteNombre: vivienda.residenteNombre,
       confirmarCambioResidente: false,
+      responsable: responsable,
     );
 
     switch (resultado) {

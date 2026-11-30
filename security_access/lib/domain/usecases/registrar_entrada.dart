@@ -7,6 +7,7 @@ import 'package:security_access/domain/entities/visita.dart';
 import 'package:security_access/domain/repositories/invitacion_repository.dart';
 import 'package:security_access/domain/usecases/leer_qr.dart';
 import 'package:security_access/domain/usecases/notificar_evento_visita.dart';
+import 'package:security_access/domain/usecases/registrar_auditoria.dart';
 import 'package:security_access/domain/usecases/resultado_registrar_entrada.dart';
 
 class RegistrarEntrada {
@@ -15,6 +16,7 @@ class RegistrarEntrada {
     this._leer, {
     DateTime Function()? ahora,
     NotificarEventoVisita? notificar,
+    this.auditoria,
   }) : _ahora = ahora ?? DateTime.now,
        _notificar = notificar;
 
@@ -22,6 +24,7 @@ class RegistrarEntrada {
   final LeerQr _leer;
   final DateTime Function() _ahora;
   final NotificarEventoVisita? _notificar;
+  final RegistrarAuditoria? auditoria;
 
   static const mensajeIdentidad =
       'Si la identidad no coincide, no se puede autorizar la entrada';
@@ -49,6 +52,11 @@ class RegistrarEntrada {
     }
     final lectura = await _leer(codigo);
     if (!lectura.esValida || lectura.invitacion == null) {
+      await auditoria?.anotar(
+        usuario: guardia,
+        operacion: 'Registrar entrada',
+        resultado: lectura.mensaje,
+      );
       return EntradaNoAutorizada(lectura.mensaje);
     }
     final invitacion = lectura.invitacion!;
@@ -75,6 +83,12 @@ class RegistrarEntrada {
       ),
     );
     await _notificar?.entrada(visita);
+    await auditoria?.anotar(
+      usuario: guardia,
+      operacion: 'Registrar entrada',
+      vivienda: visita.viviendaNumero,
+      resultado: RegistrarAuditoria.correcto,
+    );
     return EntradaRegistrada(visita);
   }
 }

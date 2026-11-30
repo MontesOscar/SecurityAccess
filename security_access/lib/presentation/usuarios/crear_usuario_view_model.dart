@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:security_access/domain/entities/rol_usuario.dart';
+import 'package:security_access/domain/entities/usuario.dart';
 import 'package:security_access/domain/entities/vivienda.dart';
 import 'package:security_access/domain/usecases/crear_usuario.dart';
 import 'package:security_access/domain/usecases/listar_viviendas_disponibles.dart';
@@ -68,10 +69,15 @@ class CrearUsuarioState {
 }
 
 class CrearUsuarioViewModel extends ChangeNotifier {
-  CrearUsuarioViewModel({required this._crear, required this._listarViviendas});
+  CrearUsuarioViewModel({
+    required this._crear,
+    required this._listarViviendas,
+    this.responsable,
+  });
 
   final CrearUsuario _crear;
   final ListarViviendasDisponibles _listarViviendas;
+  final Usuario? responsable;
   CrearUsuarioState state = const CrearUsuarioState();
 
   static const rolObligatorio = 'El rol es obligatorio';
@@ -157,6 +163,7 @@ class CrearUsuarioViewModel extends ChangeNotifier {
       telefono: telefono,
       rol: state.rol!,
       viviendaId: state.viviendaId,
+      responsable: responsable,
     );
     switch (resultado) {
       case UsuarioCreado():

@@ -60,6 +60,7 @@ class EditarUsuarioViewModel extends ChangeNotifier {
     required this._editar,
     required this._listarViviendas,
     required this.usuario,
+    this.responsable,
   }) : state = EditarUsuarioState(
          rol: usuario.rol,
          viviendaId: usuario.viviendaId,
@@ -68,6 +69,7 @@ class EditarUsuarioViewModel extends ChangeNotifier {
   final EditarUsuario _editar;
   final ListarViviendasDisponibles _listarViviendas;
   final Usuario usuario;
+  final Usuario? responsable;
   EditarUsuarioState state;
 
   static const viviendaObligatoria = 'Debes asignar una vivienda';
@@ -169,6 +171,7 @@ class EditarUsuarioViewModel extends ChangeNotifier {
       rol: state.rol,
       viviendaId: state.viviendaId,
       confirmarCambioVivienda: confirmarCambioVivienda,
+      responsable: responsable,
     );
     switch (resultado) {
       case UsuarioActualizado():

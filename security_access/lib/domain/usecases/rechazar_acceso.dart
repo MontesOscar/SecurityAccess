@@ -6,6 +6,7 @@ import 'package:security_access/domain/repositories/invitacion_repository.dart';
 import 'package:security_access/domain/usecases/leer_qr.dart';
 import 'package:security_access/domain/usecases/resultado_lectura_qr.dart';
 import 'package:security_access/domain/usecases/notificar_evento_visita.dart';
+import 'package:security_access/domain/usecases/registrar_auditoria.dart';
 import 'package:security_access/domain/usecases/resultado_rechazar_acceso.dart';
 
 class RechazarAcceso {
@@ -13,12 +14,14 @@ class RechazarAcceso {
     this._repositorio, {
     DateTime Function()? ahora,
     NotificarEventoVisita? notificar,
+    this.auditoria,
   }) : _ahora = ahora ?? DateTime.now,
        _notificar = notificar;
 
   final InvitacionRepository _repositorio;
   final DateTime Function() _ahora;
   final NotificarEventoVisita? _notificar;
+  final RegistrarAuditoria? auditoria;
 
   static const mensajeDescripcion = 'Describe el motivo del rechazo';
 
@@ -62,6 +65,12 @@ class RechazarAcceso {
     await _notificar?.rechazo(
       rechazo: rechazo,
       nombreVisitante: invitacion?.nombreVisitante ?? 'Visitante',
+    );
+    await auditoria?.anotar(
+      usuario: guardia,
+      operacion: 'Rechazar acceso',
+      vivienda: rechazo.viviendaNumero ?? '',
+      resultado: RegistrarAuditoria.correcto,
     );
     return AccesoRechazadoRegistrado(rechazo);
   }

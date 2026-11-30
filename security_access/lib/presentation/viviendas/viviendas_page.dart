@@ -29,6 +29,7 @@ class _ViviendasPageState extends State<ViviendasPage> {
     _viewModel = ViviendasViewModel(
       consultar: dependencias.consultarViviendas,
       cambiarEstado: dependencias.cambiarEstadoVivienda,
+      responsable: dependencias.session.usuario,
     );
     _viewModel!.cargar();
   }

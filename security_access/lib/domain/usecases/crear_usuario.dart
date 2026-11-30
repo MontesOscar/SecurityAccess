@@ -3,13 +3,15 @@ import 'package:security_access/domain/entities/rol_usuario.dart';
 import 'package:security_access/domain/entities/usuario.dart';
 import 'package:security_access/domain/repositories/auth_repository.dart';
 import 'package:security_access/domain/usecases/asignacion_vivienda.dart';
+import 'package:security_access/domain/usecases/registrar_auditoria.dart';
 import 'package:security_access/domain/usecases/resultado_crear_usuario.dart';
 
 class CrearUsuario {
-  const CrearUsuario(this._usuarios, this._asignacion);
+  const CrearUsuario(this._usuarios, this._asignacion, {this.auditoria});
 
   final AuthRepository _usuarios;
   final AsignacionVivienda _asignacion;
+  final RegistrarAuditoria? auditoria;
 
   static const contrasenaInicial = 'Acceso123';
 
@@ -19,6 +21,7 @@ class CrearUsuario {
     required String telefono,
     required RolUsuario rol,
     String? viviendaId,
+    Usuario? responsable,
   }) async {
     final nombreLimpio = nombre.trim();
     final correoLimpio = correo.trim().toLowerCase();
@@ -30,6 +33,11 @@ class CrearUsuario {
     }
 
     if (await _usuarios.buscarPorCorreo(correoLimpio) != null) {
+      await auditoria?.anotar(
+        usuario: responsable,
+        operacion: 'Crear usuario',
+        resultado: 'El correo ya está registrado',
+      );
       return const CorreoYaRegistrado();
     }
 
@@ -65,6 +73,12 @@ class CrearUsuario {
         residenteNombre: usuario.nombre,
       );
     }
+    await auditoria?.anotar(
+      usuario: responsable,
+      operacion: 'Crear usuario',
+      vivienda: vivienda?.numero ?? '',
+      resultado: RegistrarAuditoria.correcto,
+    );
     return UsuarioCreado(usuario, contrasenaInicial: contrasenaInicial);
   }
 }

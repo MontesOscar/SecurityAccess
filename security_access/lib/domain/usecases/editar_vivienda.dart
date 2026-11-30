@@ -1,11 +1,14 @@
 import 'package:security_access/domain/entities/estado_vivienda.dart';
+import 'package:security_access/domain/entities/usuario.dart';
 import 'package:security_access/domain/repositories/vivienda_repository.dart';
+import 'package:security_access/domain/usecases/registrar_auditoria.dart';
 import 'package:security_access/domain/usecases/resultado_editar_vivienda.dart';
 
 class EditarVivienda {
-  const EditarVivienda(this._repositorio);
+  const EditarVivienda(this._repositorio, {this.auditoria});
 
   final ViviendaRepository _repositorio;
+  final RegistrarAuditoria? auditoria;
 
   Future<ResultadoEditarVivienda> call({
     required String id,
@@ -13,6 +16,7 @@ class EditarVivienda {
     String? residenteId,
     String? residenteNombre,
     required bool confirmarCambioResidente,
+    Usuario? responsable,
   }) async {
     final actual = await _repositorio.buscarPorId(id);
     if (actual == null) {
@@ -45,6 +49,12 @@ class EditarVivienda {
       limpiarResidente: true,
     );
     await _repositorio.guardar(actualizada);
+    await auditoria?.anotar(
+      usuario: responsable,
+      operacion: 'Editar vivienda',
+      vivienda: actual.numero,
+      resultado: RegistrarAuditoria.correcto,
+    );
     return ViviendaActualizada(actualizada);
   }
 
