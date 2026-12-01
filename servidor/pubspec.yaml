@@ -1,0 +1,15 @@
+name: servidor
+description: API de Security Access. MySQL guarda los datos y la aplicación habla solo con esta API.
+publish_to: "none"
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  crypto: ^3.0.6
+  mysql_client: ^0.0.27
+  shelf: ^1.4.2
+  shelf_router: ^1.1.4
+
+dev_dependencies:
+  test: ^1.25.0

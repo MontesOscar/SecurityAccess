@@ -1,4 +1,7 @@
-import 'package:emailjs/emailjs.dart' as emailjs;
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:http/http.dart' as http;
 import 'package:security_access/domain/services/envio_codigo_recuperacion.dart';
 
 class EnvioCodigoEmailJs implements EnvioCodigoRecuperacion {
@@ -11,12 +14,21 @@ class EnvioCodigoEmailJs implements EnvioCodigoRecuperacion {
   @override
   Future<void> enviar({required String correo, required String codigo}) async {
     try {
-      await emailjs.send(_servicio, _plantilla, {
-        'to_email': correo,
-        'codigo': codigo,
-      }, const emailjs.Options(publicKey: _clavePublica));
-    } catch (_) {
-      // La pantalla muestra el mismo aviso aunque el envío falle.
+      final respuesta = await http.post(
+        Uri.https('api.emailjs.com', 'api/v1.0/email/send'),
+        headers: const {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'user_id': _clavePublica,
+          'service_id': _servicio,
+          'template_id': _plantilla,
+          'template_params': {'to_email': correo, 'codigo': codigo},
+        }),
+      );
+      if (respuesta.statusCode != 200) {
+        log('EmailJS ${respuesta.statusCode}: ${respuesta.body}');
+      }
+    } catch (error) {
+      log('EmailJS no respondió: $error');
     }
   }
 }
