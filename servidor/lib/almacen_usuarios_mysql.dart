@@ -60,6 +60,13 @@ CREATE TABLE IF NOT EXISTS secuencia_usuario (
       await _conexion.execute(
         "INSERT IGNORE INTO secuencia_usuario (nombre, valor) VALUES ('usuario', 0)",
       );
+      await _conexion.execute('''
+CREATE TABLE IF NOT EXISTS codigos_recuperacion (
+  codigo_hash CHAR(64) PRIMARY KEY,
+  correo VARCHAR(180) NOT NULL,
+  vence VARCHAR(40) NOT NULL
+)
+''');
       for (final cuenta in cuentasIniciales) {
         await _conexion.execute(
           '''
@@ -231,6 +238,58 @@ WHERE correo = :correo
           'correo': correo.trim().toLowerCase(),
           'hash': hashContrasena(contrasena),
         },
+      );
+    });
+  }
+
+  @override
+  Future<void> guardarCodigoRecuperacion({
+    required String codigo,
+    required String correo,
+    required String vence,
+  }) {
+    return _enFila(() async {
+      await _conexion.execute(
+        '''
+INSERT INTO codigos_recuperacion (codigo_hash, correo, vence)
+VALUES (:hash, :correo, :vence)
+ON DUPLICATE KEY UPDATE correo = :correo, vence = :vence
+''',
+        {
+          'hash': hashContrasena(codigo),
+          'correo': correo.trim().toLowerCase(),
+          'vence': vence,
+        },
+      );
+    });
+  }
+
+  @override
+  Future<CodigoRecuperacionRegistro?> buscarCodigoRecuperacion(String codigo) {
+    return _enFila(() async {
+      final resultado = await _conexion.execute(
+        '''
+SELECT correo, vence FROM codigos_recuperacion WHERE codigo_hash = :hash
+''',
+        {'hash': hashContrasena(codigo)},
+      );
+      if (resultado.rows.isEmpty) {
+        return null;
+      }
+      final fila = resultado.rows.first.assoc();
+      return CodigoRecuperacionRegistro(
+        correo: fila['correo'] ?? '',
+        vence: fila['vence'] ?? '',
+      );
+    });
+  }
+
+  @override
+  Future<void> consumirCodigoRecuperacion(String codigo) {
+    return _enFila(() async {
+      await _conexion.execute(
+        'DELETE FROM codigos_recuperacion WHERE codigo_hash = :hash',
+        {'hash': hashContrasena(codigo)},
       );
     });
   }

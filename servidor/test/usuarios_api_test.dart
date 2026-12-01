@@ -84,6 +84,36 @@ void main() {
     );
     expect(jsonDecode(await acceso.readAsString()), {'coincide': true});
   });
+
+  test('el código de recuperación se consulta y luego se consume', () async {
+    final alta = await _enviar(handler, 'POST', '/usuarios/recuperacion', {
+      'codigo': '123456',
+      'correo': 'admin@securityaccess.com',
+      'vence': '2026-12-01T10:15:00.000',
+    });
+    final consulta = await _enviar(
+      handler,
+      'POST',
+      '/usuarios/recuperacion/consultar',
+      {'codigo': '123456'},
+    );
+    await _enviar(handler, 'POST', '/usuarios/recuperacion/consumir', {
+      'codigo': '123456',
+    });
+    final despues = await _enviar(
+      handler,
+      'POST',
+      '/usuarios/recuperacion/consultar',
+      {'codigo': '123456'},
+    );
+
+    expect(alta.statusCode, 200);
+    expect(jsonDecode(await consulta.readAsString()), {
+      'correo': 'admin@securityaccess.com',
+      'vence': '2026-12-01T10:15:00.000',
+    });
+    expect(despues.statusCode, 404);
+  });
 }
 
 Future<Response> _enviar(

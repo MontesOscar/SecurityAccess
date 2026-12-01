@@ -61,4 +61,21 @@ abstract class AlmacenUsuarios {
     required String correo,
     required String contrasena,
   });
+
+  Future<void> guardarCodigoRecuperacion({
+    required String codigo,
+    required String correo,
+    required String vence,
+  });
+
+  Future<CodigoRecuperacionRegistro?> buscarCodigoRecuperacion(String codigo);
+
+  Future<void> consumirCodigoRecuperacion(String codigo);
+}
+
+class CodigoRecuperacionRegistro {
+  const CodigoRecuperacionRegistro({required this.correo, required this.vence});
+
+  final String correo;
+  final String vence;
 }

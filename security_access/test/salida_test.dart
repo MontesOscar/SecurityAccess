@@ -11,6 +11,7 @@ import 'package:security_access/domain/entities/usuario.dart';
 import 'package:security_access/domain/entities/visita.dart';
 import 'package:security_access/domain/usecases/cambiar_contrasena.dart';
 import 'package:security_access/domain/usecases/consultar_visitas_dentro.dart';
+import 'package:security_access/domain/repositories/codigos_recuperacion_repository.dart';
 import 'package:security_access/domain/services/envio_codigo_recuperacion.dart';
 import 'package:security_access/domain/usecases/recuperar_contrasena.dart';
 import 'package:security_access/domain/usecases/registrar_salida.dart';
@@ -250,6 +251,54 @@ void main() {
       isTrue,
     );
   });
+
+  test('el código de recuperación sigue vigente en otra sesión', () async {
+    final auth = InMemoryAuthRepository(CuentasSemilla.registros);
+    final codigos = _CodigosEnMemoria();
+    final primera = RecuperarContrasena(
+      auth,
+      envio: _EnviosDePrueba(),
+      codigos: codigos,
+      ahora: () => ahora,
+    );
+    final emitida = await primera.solicitar('admin@securityaccess.com');
+    final segunda = RecuperarContrasena(
+      auth,
+      codigos: codigos,
+      ahora: () => ahora,
+    );
+
+    final ok = await segunda.restablecer(
+      codigo: (emitida as SolicitudRecuperacionEmitida).codigo,
+      nueva: 'Nueva1234',
+      confirmacion: 'Nueva1234',
+    );
+
+    expect(ok, isA<ContrasenaRestablecida>());
+  });
+}
+
+class _CodigosEnMemoria implements CodigosRecuperacionRepository {
+  final Map<String, CodigoRecuperacionGuardado> _codigos = {};
+
+  @override
+  Future<void> guardar({
+    required String codigo,
+    required String correo,
+    required DateTime vence,
+  }) async {
+    _codigos[codigo] = CodigoRecuperacionGuardado(correo: correo, vence: vence);
+  }
+
+  @override
+  Future<CodigoRecuperacionGuardado?> buscar(String codigo) async {
+    return _codigos[codigo];
+  }
+
+  @override
+  Future<void> consumir(String codigo) async {
+    _codigos.remove(codigo);
+  }
 }
 
 class _EnviosDePrueba implements EnvioCodigoRecuperacion {

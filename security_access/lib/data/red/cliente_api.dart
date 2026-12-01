@@ -60,6 +60,7 @@ class ClienteApi {
     return switch (metodo) {
       'GET' => _cliente.get(uri, headers: _encabezados),
       'POST' => _cliente.post(uri, headers: _encabezados, body: texto),
+      'PUT' => _cliente.put(uri, headers: _encabezados, body: texto),
       'PATCH' => _cliente.patch(uri, headers: _encabezados, body: texto),
       _ => throw ArgumentError(metodo),
     };
