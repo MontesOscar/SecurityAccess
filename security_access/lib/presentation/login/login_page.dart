@@ -39,7 +39,6 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final viewModel = _viewModel!;
-    final cuentasDemo = DependenciasApp.of(context).cuentasDemo;
     final tema = Theme.of(context);
 
     return Scaffold(
@@ -168,57 +167,6 @@ class _LoginPageState extends State<LoginPage> {
                             );
                           },
                           child: const Text('Recuperar contraseña'),
-                        ),
-                      ),
-                      const SizedBox(height: 32),
-                      Text(
-                        'Cuentas de demostración',
-                        style: tema.textTheme.bodySmall,
-                      ),
-                      const SizedBox(height: 12),
-                      DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: lineaSuave),
-                        ),
-                        child: Column(
-                          children: [
-                            for (
-                              var indice = 0;
-                              indice < cuentasDemo.length;
-                              indice++
-                            ) ...[
-                              if (indice > 0)
-                                const Divider(
-                                  height: 1,
-                                  indent: 16,
-                                  endIndent: 16,
-                                ),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 14,
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      cuentasDemo[indice].nombre,
-                                      style: tema.textTheme.titleMedium,
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      '${cuentasDemo[indice].detalle}\n'
-                                      '${cuentasDemo[indice].correo} · '
-                                      '${cuentasDemo[indice].contrasena}',
-                                      style: tema.textTheme.bodySmall,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ],
                         ),
                       ),
                     ],

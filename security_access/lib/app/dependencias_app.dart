@@ -26,7 +26,6 @@ import 'package:security_access/domain/usecases/rechazar_acceso.dart';
 import 'package:security_access/domain/usecases/recuperar_contrasena.dart';
 import 'package:security_access/domain/usecases/registrar_entrada.dart';
 import 'package:security_access/domain/usecases/registrar_salida.dart';
-import 'package:security_access/presentation/login/cuenta_demo.dart';
 import 'package:security_access/presentation/session/session_controller.dart';
 
 class Dependencias {
@@ -35,7 +34,6 @@ class Dependencias {
     required this.cerrarSesion,
     required this.session,
     required this.navigatorKey,
-    required this.cuentasDemo,
     required this.crearVivienda,
     required this.consultarViviendas,
     required this.editarVivienda,
@@ -68,7 +66,6 @@ class Dependencias {
   final CerrarSesion cerrarSesion;
   final SessionController session;
   final GlobalKey<NavigatorState> navigatorKey;
-  final List<CuentaDemo> cuentasDemo;
   final CrearVivienda crearVivienda;
   final ConsultarViviendas consultarViviendas;
   final EditarVivienda editarVivienda;
