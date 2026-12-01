@@ -3,6 +3,7 @@ import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/domain/entities/estado_vivienda.dart';
 import 'package:security_access/domain/entities/vivienda.dart';
 import 'package:security_access/presentation/comun/mostrar_aviso.dart';
+import 'package:security_access/presentation/comun/pastilla_estado.dart';
 import 'package:security_access/presentation/viviendas/crear_vivienda_page.dart';
 import 'package:security_access/presentation/viviendas/editar_vivienda_page.dart';
 import 'package:security_access/presentation/viviendas/historial_vivienda_page.dart';
@@ -65,7 +66,6 @@ class _ViviendasPageState extends State<ViviendasPage> {
                 controller: _busqueda,
                 decoration: const InputDecoration(
                   labelText: 'Buscar por número o residente',
-                  border: OutlineInputBorder(),
                   prefixIcon: Icon(Icons.search),
                 ),
                 onChanged: viewModel.buscar,
@@ -89,7 +89,7 @@ class _ViviendasPageState extends State<ViviendasPage> {
                     ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 24),
               if (estado.viviendas.isEmpty)
                 Text(
                   estado.busqueda.trim().isEmpty && estado.filtro == null
@@ -199,10 +199,10 @@ class _TarjetaVivienda extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
-    final color = switch (vivienda.estado) {
-      EstadoVivienda.disponible => tema.colorScheme.tertiary,
-      EstadoVivienda.asignada => tema.colorScheme.primary,
-      EstadoVivienda.inactiva => tema.colorScheme.outline,
+    final tono = switch (vivienda.estado) {
+      EstadoVivienda.disponible => TonoEstado.positivo,
+      EstadoVivienda.asignada => TonoEstado.marca,
+      EstadoVivienda.inactiva => TonoEstado.neutro,
     };
     final numero = vivienda.numero;
 
@@ -217,13 +217,10 @@ class _TarjetaVivienda extends StatelessWidget {
             Row(
               children: [
                 Expanded(child: Text(numero, style: tema.textTheme.titleLarge)),
-                Chip(
-                  label: Text(
-                    vivienda.estado.etiqueta,
-                    key: Key('estado-$numero'),
-                  ),
-                  backgroundColor: color.withValues(alpha: 0.15),
-                  side: BorderSide(color: color),
+                PastillaEstado(
+                  texto: vivienda.estado.etiqueta,
+                  tono: tono,
+                  textoKey: Key('estado-$numero'),
                 ),
               ],
             ),
@@ -233,8 +230,9 @@ class _TarjetaVivienda extends StatelessWidget {
             Text(
               'Responsable: ${vivienda.residenteNombre ?? 'Sin residente'}',
               key: Key('responsable-$numero'),
+              style: tema.textTheme.bodySmall,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             Wrap(
               spacing: 8,
               children: [

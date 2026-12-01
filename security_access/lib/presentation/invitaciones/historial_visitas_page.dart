@@ -112,13 +112,24 @@ class _TarjetaVisita extends StatelessWidget {
         : '\n${visita.tipoIdentificacion ?? 'Identificación'}: ${visita.numeroIdentificacion}';
     return Card(
       key: Key('visita-${visita.id}'),
-      child: ListTile(
-        title: Text(visita.nombreVisitante),
-        subtitle: Text(
-          '${formatearFecha(visita.fecha)}\nEntrada: $entrada\nSalida: $salida$identificacion',
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              visita.nombreVisitante,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '${formatearFecha(visita.fecha)}\nEntrada: $entrada\nSalida: $salida$identificacion',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 8),
+            Text(visita.estado.etiqueta),
+          ],
         ),
-        isThreeLine: true,
-        trailing: Text(visita.estado.etiqueta),
       ),
     );
   }

@@ -92,7 +92,7 @@ class _InvitacionesPageState extends State<InvitacionesPage> {
                 ),
                 onSubmitted: (_) => _filtrar(),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               TextField(
                 key: const Key('campo-hasta-invitacion'),
                 controller: _hasta,
@@ -103,16 +103,20 @@ class _InvitacionesPageState extends State<InvitacionesPage> {
                 ),
                 onSubmitted: (_) => _filtrar(),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Align(
                 alignment: Alignment.centerLeft,
                 child: OutlinedButton(
                   key: const Key('boton-filtrar-invitaciones'),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 40),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                  ),
                   onPressed: _filtrar,
                   child: const Text('Filtrar'),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 24),
               if (estado.invitaciones.isEmpty)
                 const Text('No hay invitaciones para este filtro.')
               else
@@ -176,18 +180,43 @@ class _TarjetaInvitacion extends StatelessWidget {
     final tema = Theme.of(context);
     return Card(
       key: Key('invitacion-${invitacion.id}'),
-      child: ListTile(
-        title: Text(invitacion.nombreVisitante),
-        subtitle: Text(
-          '${formatearFechaHora(invitacion.entrada)} – ${formatearFechaHora(invitacion.salida)}\n${invitacion.estado.etiqueta} · ${invitacion.estadoVisita.etiqueta}',
-        ),
-        isThreeLine: true,
-        trailing: Text(
-          invitacion.estado.etiqueta,
-          key: Key('estado-invitacion-${invitacion.id}'),
-          style: tema.textTheme.labelLarge,
-        ),
+      child: InkWell(
         onTap: onAbrir,
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      invitacion.nombreVisitante,
+                      style: tema.textTheme.titleMedium,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    invitacion.estado.etiqueta,
+                    key: Key('estado-invitacion-${invitacion.id}'),
+                    style: tema.textTheme.bodySmall,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '${formatearFechaHora(invitacion.entrada)} – ${formatearFechaHora(invitacion.salida)}',
+                style: tema.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                invitacion.estadoVisita.etiqueta,
+                style: tema.textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:security_access/app/dependencias_app.dart';
+import 'package:security_access/presentation/comun/tema_app.dart';
 import 'package:security_access/presentation/login/login_view_model.dart';
 import 'package:security_access/presentation/login/recuperar_contrasena_page.dart';
 
@@ -45,7 +46,7 @@ class _LoginPageState extends State<LoginPage> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.fromLTRB(24, 56, 24, 32),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
               child: ListenableBuilder(
@@ -55,24 +56,35 @@ class _LoginPageState extends State<LoginPage> {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Icon(
-                        Icons.shield_outlined,
-                        size: 56,
-                        color: tema.colorScheme.primary,
+                      const Align(
+                        alignment: Alignment.centerLeft,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: marca,
+                            borderRadius: BorderRadius.all(Radius.circular(16)),
+                          ),
+                          child: SizedBox(
+                            width: 52,
+                            height: 52,
+                            child: Icon(
+                              Icons.shield_outlined,
+                              color: Colors.white,
+                              size: 26,
+                            ),
+                          ),
+                        ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 20),
                       Text(
                         'Security Access',
-                        textAlign: TextAlign.center,
                         style: tema.textTheme.headlineMedium,
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 8),
                       Text(
                         'Control de accesos de la residencial',
-                        textAlign: TextAlign.center,
-                        style: tema.textTheme.bodyMedium,
+                        style: tema.textTheme.bodySmall,
                       ),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 32),
                       TextField(
                         key: const Key('campo-correo'),
                         controller: _correo,
@@ -83,7 +95,7 @@ class _LoginPageState extends State<LoginPage> {
                         decoration: InputDecoration(
                           labelText: 'Correo electrónico *',
                           errorText: estado.errorCorreo,
-                          border: const OutlineInputBorder(),
+                          prefixIcon: const Icon(Icons.mail_outline),
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -103,7 +115,7 @@ class _LoginPageState extends State<LoginPage> {
                           decoration: InputDecoration(
                             labelText: 'Contraseña *',
                             errorText: estado.errorContrasena,
-                            border: const OutlineInputBorder(),
+                            prefixIcon: const Icon(Icons.lock_outline),
                             suffixIcon: IconButton(
                               key: const Key('boton-ver-contrasena'),
                               tooltip: _ocultarContrasena
@@ -120,7 +132,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                       if (estado.mensaje != null) ...[
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 12),
                         Text(
                           estado.mensaje!,
                           key: const Key('mensaje-acceso'),
@@ -129,7 +141,7 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                         ),
                       ],
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 24),
                       FilledButton(
                         key: const Key('boton-iniciar-sesion'),
                         onPressed: estado.cargando ? null : _enviar,
@@ -143,9 +155,8 @@ class _LoginPageState extends State<LoginPage> {
                               )
                             : const Text('Iniciar sesión'),
                       ),
-                      const SizedBox(height: 8),
                       Align(
-                        alignment: Alignment.center,
+                        alignment: Alignment.centerLeft,
                         child: TextButton(
                           key: const Key('enlace-recuperar-contrasena'),
                           onPressed: () {
@@ -159,21 +170,57 @@ class _LoginPageState extends State<LoginPage> {
                           child: const Text('Recuperar contraseña'),
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 32),
                       Text(
                         'Cuentas de demostración',
-                        style: tema.textTheme.titleSmall,
+                        style: tema.textTheme.bodySmall,
                       ),
-                      const SizedBox(height: 8),
-                      for (final cuenta in cuentasDemo)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 6),
-                          child: Text(
-                            '${cuenta.nombre} · ${cuenta.detalle}\n'
-                            '${cuenta.correo} · ${cuenta.contrasena}',
-                            style: tema.textTheme.bodySmall,
-                          ),
+                      const SizedBox(height: 12),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: lineaSuave),
                         ),
+                        child: Column(
+                          children: [
+                            for (
+                              var indice = 0;
+                              indice < cuentasDemo.length;
+                              indice++
+                            ) ...[
+                              if (indice > 0)
+                                const Divider(
+                                  height: 1,
+                                  indent: 16,
+                                  endIndent: 16,
+                                ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 14,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      cuentasDemo[indice].nombre,
+                                      style: tema.textTheme.titleMedium,
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      '${cuentasDemo[indice].detalle}\n'
+                                      '${cuentasDemo[indice].correo} · '
+                                      '${cuentasDemo[indice].contrasena}',
+                                      style: tema.textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
                     ],
                   );
                 },

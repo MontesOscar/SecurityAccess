@@ -4,6 +4,7 @@ import 'package:security_access/domain/entities/estado_cuenta.dart';
 import 'package:security_access/domain/entities/rol_usuario.dart';
 import 'package:security_access/domain/entities/usuario.dart';
 import 'package:security_access/presentation/comun/mostrar_aviso.dart';
+import 'package:security_access/presentation/comun/pastilla_estado.dart';
 import 'package:security_access/presentation/usuarios/aviso_usuario.dart';
 import 'package:security_access/presentation/usuarios/crear_usuario_page.dart';
 import 'package:security_access/presentation/usuarios/editar_usuario_page.dart';
@@ -76,6 +77,13 @@ class _UsuariosPageState extends State<UsuariosPage> {
                       selected: estado.rol == rol,
                       onSelected: (_) => viewModel.cambiarRol(rol),
                     ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
                   FilterChip(
                     key: const Key('filtro-estado-todos'),
                     label: const Text('Todos los estados'),
@@ -98,7 +106,7 @@ class _UsuariosPageState extends State<UsuariosPage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 24),
               if (estado.usuarios.isEmpty)
                 const Text('No hay usuarios para este filtro.')
               else
@@ -188,7 +196,6 @@ class _TarjetaUsuario extends StatelessWidget {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final activo = usuario.estaActivo;
-    final color = activo ? tema.colorScheme.tertiary : tema.colorScheme.outline;
     final correo = usuario.correo;
 
     return Card(
@@ -207,24 +214,24 @@ class _TarjetaUsuario extends StatelessWidget {
                     style: tema.textTheme.titleMedium,
                   ),
                 ),
-                Chip(
-                  label: Text(
-                    activo ? 'Activo' : 'Inactivo',
-                    key: Key('estado-usuario-$correo'),
-                  ),
-                  backgroundColor: color.withValues(alpha: 0.15),
-                  side: BorderSide(color: color),
+                PastillaEstado(
+                  texto: activo ? 'Activo' : 'Inactivo',
+                  tono: activo ? TonoEstado.positivo : TonoEstado.neutro,
+                  textoKey: Key('estado-usuario-$correo'),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            Text(correo),
-            Text(usuario.rol.etiqueta),
+            Text(correo, style: tema.textTheme.bodyMedium),
+            const SizedBox(height: 4),
+            Text(usuario.rol.etiqueta, style: tema.textTheme.bodySmall),
+            const SizedBox(height: 4),
             Text(
               'Vivienda: ${usuario.viviendaNumero ?? 'Sin vivienda'}',
               key: Key('vivienda-usuario-$correo'),
+              style: tema.textTheme.bodySmall,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             Wrap(
               spacing: 8,
               children: [

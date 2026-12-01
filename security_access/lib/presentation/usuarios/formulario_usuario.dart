@@ -63,7 +63,6 @@ class FormularioUsuario extends StatelessWidget {
           decoration: InputDecoration(
             labelText: 'Nombre completo *',
             errorText: errorNombre,
-            border: const OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 16),
@@ -77,7 +76,6 @@ class FormularioUsuario extends StatelessWidget {
           decoration: InputDecoration(
             labelText: 'Correo electrónico *',
             errorText: errorCorreo,
-            border: const OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 16),
@@ -90,18 +88,14 @@ class FormularioUsuario extends StatelessWidget {
           decoration: InputDecoration(
             labelText: 'Teléfono *',
             errorText: errorTelefono,
-            border: const OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 16),
         DropdownButtonFormField<RolUsuario>(
           key: const Key('selector-rol'),
           initialValue: rol,
-          decoration: InputDecoration(
-            labelText: 'Rol *',
-            errorText: errorRol,
-            border: const OutlineInputBorder(),
-          ),
+          isExpanded: true,
+          decoration: InputDecoration(labelText: 'Rol *', errorText: errorRol),
           items: [
             for (final opcion in RolUsuario.values)
               DropdownMenuItem(value: opcion, child: Text(opcion.etiqueta)),
@@ -120,10 +114,10 @@ class FormularioUsuario extends StatelessWidget {
                   viviendas.any((vivienda) => vivienda.id == viviendaId)
                   ? viviendaId
                   : null,
+              isExpanded: true,
               decoration: InputDecoration(
                 labelText: 'Vivienda asignada *',
                 errorText: errorVivienda,
-                border: const OutlineInputBorder(),
               ),
               items: [
                 for (final vivienda in viviendas)
