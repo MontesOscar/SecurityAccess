@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/data/correo/envio_codigo_emailjs.dart';
 import 'package:security_access/data/repositories/in_memory_auditoria_repository.dart';
+import 'package:security_access/data/repositories/http_auth_repository.dart';
 import 'package:security_access/data/repositories/in_memory_auth_repository.dart';
+import 'package:security_access/domain/repositories/auth_repository.dart';
 import 'package:security_access/data/repositories/in_memory_invitacion_repository.dart';
 import 'package:security_access/data/repositories/in_memory_vivienda_repository.dart';
 import 'package:security_access/data/seed/cuentas_semilla.dart';
@@ -16,6 +18,7 @@ import 'package:security_access/domain/usecases/asignacion_vivienda.dart';
 import 'package:security_access/domain/usecases/buscar_invitacion.dart';
 import 'package:security_access/domain/usecases/cancelar_invitacion.dart';
 import 'package:security_access/domain/usecases/consultar_historial_visitas.dart';
+import 'package:security_access/domain/usecases/consultar_historial_vivienda.dart';
 import 'package:security_access/domain/usecases/consultar_invitaciones.dart';
 import 'package:security_access/domain/usecases/crear_invitacion.dart';
 import 'package:security_access/domain/usecases/cambiar_estado_usuario.dart';
@@ -53,8 +56,11 @@ SecurityAccessApp crearAplicacion({
   List<RegistroAuditoria> auditoriaInicial = const [],
   EnvioCodigoRecuperacion? envioRecuperacion,
   Duration inactividad = const Duration(minutes: 15),
+  String? apiBaseUrl,
 }) {
-  final repositorio = InMemoryAuthRepository(CuentasSemilla.registros);
+  final AuthRepository repositorio = apiBaseUrl == null || apiBaseUrl.isEmpty
+      ? InMemoryAuthRepository(CuentasSemilla.registros)
+      : HttpAuthRepository(base: Uri.parse(apiBaseUrl));
   final viviendas = InMemoryViviendaRepository(viviendasIniciales);
   final invitaciones = InMemoryInvitacionRepository(
     invitaciones: invitacionesIniciales,
@@ -111,6 +117,7 @@ SecurityAccessApp crearAplicacion({
         auditoria: auditoria,
       ),
       consultarHistorialVisitas: ConsultarHistorialVisitas(invitaciones),
+      consultarHistorialVivienda: ConsultarHistorialVivienda(invitaciones),
       leerQr: leerQr,
       registrarEntrada: RegistrarEntrada(
         invitaciones,

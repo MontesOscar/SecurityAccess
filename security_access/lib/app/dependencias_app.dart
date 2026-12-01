@@ -6,6 +6,7 @@ import 'package:security_access/domain/usecases/cambiar_estado_vivienda.dart';
 import 'package:security_access/domain/usecases/cancelar_invitacion.dart';
 import 'package:security_access/domain/usecases/cerrar_sesion.dart';
 import 'package:security_access/domain/usecases/consultar_historial_visitas.dart';
+import 'package:security_access/domain/usecases/consultar_historial_vivienda.dart';
 import 'package:security_access/domain/usecases/consultar_invitaciones.dart';
 import 'package:security_access/domain/usecases/consultar_auditoria.dart';
 import 'package:security_access/domain/usecases/consultar_notificaciones.dart';
@@ -48,6 +49,7 @@ class Dependencias {
     required this.buscarInvitacion,
     required this.cancelarInvitacion,
     required this.consultarHistorialVisitas,
+    required this.consultarHistorialVivienda,
     required this.leerQr,
     required this.registrarEntrada,
     required this.rechazarAcceso,
@@ -80,6 +82,7 @@ class Dependencias {
   final BuscarInvitacion buscarInvitacion;
   final CancelarInvitacion cancelarInvitacion;
   final ConsultarHistorialVisitas consultarHistorialVisitas;
+  final ConsultarHistorialVivienda consultarHistorialVivienda;
   final LeerQr leerQr;
   final RegistrarEntrada registrarEntrada;
   final RechazarAcceso rechazarAcceso;

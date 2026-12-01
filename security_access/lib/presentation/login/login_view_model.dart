@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:security_access/domain/entities/usuario.dart';
 import 'package:security_access/domain/usecases/iniciar_sesion.dart';
 import 'package:security_access/domain/usecases/resultado_inicio_sesion.dart';
+import 'package:security_access/presentation/comun/mensaje_falla_red.dart';
 import 'package:security_access/presentation/comun/validacion_formulario.dart';
 import 'package:security_access/presentation/login/login_state.dart';
 
@@ -78,6 +79,14 @@ class LoginViewModel extends ChangeNotifier {
         state = state.copyWith(
           cargando: false,
           mensaje: cuentaInactiva,
+          limpiarMensaje: true,
+          limpiarErroresCampo: true,
+        );
+        notifyListeners();
+      case InicioSesionFalloRed(:final falla):
+        state = state.copyWith(
+          cargando: false,
+          mensaje: mensajePara(falla),
           limpiarMensaje: true,
           limpiarErroresCampo: true,
         );

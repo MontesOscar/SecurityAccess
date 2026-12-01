@@ -1,4 +1,5 @@
 import 'package:security_access/domain/entities/usuario.dart';
+import 'package:security_access/domain/falla_red.dart';
 import 'package:security_access/domain/repositories/auth_repository.dart';
 import 'package:security_access/domain/usecases/registrar_auditoria.dart';
 import 'package:security_access/domain/usecases/resultado_inicio_sesion.dart';
@@ -24,35 +25,42 @@ class IniciarSesion {
       return const InicioSesionCredencialesInvalidas();
     }
 
-    final usuario = await _repositorio.buscarPorCorreo(correoNormalizado);
-    if (usuario == null) {
-      await _registrar(
-        nombre: correoNormalizado,
-        resultado: 'Credenciales inválidas',
+    try {
+      final usuario = await _repositorio.buscarPorCorreo(correoNormalizado);
+      if (usuario == null) {
+        await _registrar(
+          nombre: correoNormalizado,
+          resultado: 'Credenciales inválidas',
+        );
+        return const InicioSesionCredencialesInvalidas();
+      }
+
+      final coincide = await _repositorio.contrasenaCoincide(
+        correo: correoNormalizado,
+        contrasena: contrasena,
       );
-      return const InicioSesionCredencialesInvalidas();
-    }
+      if (!coincide) {
+        await _registrar(usuario: usuario, resultado: 'Credenciales inválidas');
+        return const InicioSesionCredencialesInvalidas();
+      }
 
-    final coincide = await _repositorio.contrasenaCoincide(
-      correo: correoNormalizado,
-      contrasena: contrasena,
-    );
-    if (!coincide) {
-      await _registrar(usuario: usuario, resultado: 'Credenciales inválidas');
-      return const InicioSesionCredencialesInvalidas();
-    }
+      if (!usuario.estaActivo) {
+        await _registrar(
+          usuario: usuario,
+          resultado: 'Su cuenta se encuentra desactivada',
+        );
+        return const InicioSesionCuentaInactiva();
+      }
 
-    if (!usuario.estaActivo) {
+      await _repositorio.abrirSesion(usuario);
       await _registrar(
         usuario: usuario,
-        resultado: 'Su cuenta se encuentra desactivada',
+        resultado: RegistrarAuditoria.correcto,
       );
-      return const InicioSesionCuentaInactiva();
+      return InicioSesionExitoso(usuario);
+    } on FallaRed catch (falla) {
+      return InicioSesionFalloRed(falla);
     }
-
-    await _repositorio.abrirSesion(usuario);
-    await _registrar(usuario: usuario, resultado: RegistrarAuditoria.correcto);
-    return InicioSesionExitoso(usuario);
   }
 
   Future<void> _registrar({
