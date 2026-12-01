@@ -52,19 +52,14 @@ class _AuditoriaPageState extends State<AuditoriaPage> {
           TextField(
             key: const Key('campo-usuario-auditoria'),
             controller: _usuario,
-            decoration: const InputDecoration(
-              labelText: 'Usuario',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Usuario'),
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String?>(
             key: ValueKey('rol-auditoria-${_rol ?? 'todos'}'),
             initialValue: _rol,
-            decoration: const InputDecoration(
-              labelText: 'Rol',
-              border: OutlineInputBorder(),
-            ),
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: 'Rol'),
             items: const [
               DropdownMenuItem(value: null, child: Text('Todos')),
               DropdownMenuItem(
@@ -80,37 +75,25 @@ class _AuditoriaPageState extends State<AuditoriaPage> {
           TextField(
             key: const Key('campo-operacion-auditoria'),
             controller: _operacion,
-            decoration: const InputDecoration(
-              labelText: 'Operación',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Operación'),
           ),
           const SizedBox(height: 12),
           TextField(
             key: const Key('campo-vivienda-auditoria'),
             controller: _vivienda,
-            decoration: const InputDecoration(
-              labelText: 'Vivienda',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Vivienda'),
           ),
           const SizedBox(height: 12),
           TextField(
             key: const Key('campo-desde-auditoria'),
             controller: _desde,
-            decoration: const InputDecoration(
-              labelText: 'Desde (dd/MM/aaaa)',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Desde (dd/MM/aaaa)'),
           ),
           const SizedBox(height: 12),
           TextField(
             key: const Key('campo-hasta-auditoria'),
             controller: _hasta,
-            decoration: const InputDecoration(
-              labelText: 'Hasta (dd/MM/aaaa)',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Hasta (dd/MM/aaaa)'),
           ),
           const SizedBox(height: 12),
           FilledButton(

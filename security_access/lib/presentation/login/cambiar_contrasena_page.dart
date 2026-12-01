@@ -41,7 +41,6 @@ class _CambiarContrasenaPageState extends State<CambiarContrasenaPage> {
               obscureText: true,
               decoration: const InputDecoration(
                 labelText: 'Contraseña actual *',
-                border: OutlineInputBorder(),
               ),
               validator: (valor) => (valor == null || valor.isEmpty)
                   ? 'Ingresa la contraseña actual'
@@ -54,7 +53,6 @@ class _CambiarContrasenaPageState extends State<CambiarContrasenaPage> {
               obscureText: true,
               decoration: const InputDecoration(
                 labelText: 'Nueva contraseña *',
-                border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 12),
@@ -64,7 +62,6 @@ class _CambiarContrasenaPageState extends State<CambiarContrasenaPage> {
               obscureText: true,
               decoration: const InputDecoration(
                 labelText: 'Confirmar contraseña *',
-                border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),

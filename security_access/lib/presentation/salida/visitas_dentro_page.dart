@@ -58,7 +58,6 @@ class _VisitasDentroPageState extends State<VisitasDentroPage> {
                 controller: _consulta,
                 decoration: const InputDecoration(
                   labelText: 'Vivienda, visitante o identificación',
-                  border: OutlineInputBorder(),
                 ),
                 onSubmitted: (_) => _filtrar(viewModel),
               ),
@@ -68,7 +67,6 @@ class _VisitasDentroPageState extends State<VisitasDentroPage> {
                 controller: _fecha,
                 decoration: const InputDecoration(
                   labelText: 'Fecha de entrada (dd/MM/aaaa)',
-                  border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 12),
@@ -84,18 +82,31 @@ class _VisitasDentroPageState extends State<VisitasDentroPage> {
                 for (final visita in estado.visitas)
                   Card(
                     key: Key('visita-dentro-${visita.id}'),
-                    child: ListTile(
-                      title: Text(visita.nombreVisitante),
-                      subtitle: Text(
-                        'Vivienda ${visita.viviendaNumero.isEmpty ? visita.viviendaId : visita.viviendaNumero}\n'
-                        'Entrada: ${formatearFechaHora(visita.entrada ?? visita.fecha)}'
-                        '${visita.numeroIdentificacion == null ? '' : '\n${visita.tipoIdentificacion ?? ''} ${visita.numeroIdentificacion}'}',
-                      ),
-                      isThreeLine: true,
-                      trailing: TextButton(
-                        key: Key('boton-salida-manual-${visita.id}'),
-                        onPressed: () => _pedirMotivo(viewModel, visita.id),
-                        child: const Text('Salida manual'),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            visita.nombreVisitante,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Vivienda ${visita.viviendaNumero.isEmpty ? visita.viviendaId : visita.viviendaNumero}\n'
+                            'Entrada: ${formatearFechaHora(visita.entrada ?? visita.fecha)}'
+                            '${visita.numeroIdentificacion == null ? '' : '\n${visita.tipoIdentificacion ?? ''} ${visita.numeroIdentificacion}'}',
+                          ),
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton(
+                              key: Key('boton-salida-manual-${visita.id}'),
+                              onPressed: () =>
+                                  _pedirMotivo(viewModel, visita.id),
+                              child: const Text('Salida manual'),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -134,10 +145,7 @@ class _VisitasDentroPageState extends State<VisitasDentroPage> {
           title: const Text('Registrar salida manual'),
           content: TextField(
             key: const Key('campo-motivo-salida'),
-            decoration: const InputDecoration(
-              labelText: 'Motivo *',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Motivo *'),
             onChanged: (valor) => motivo = valor,
           ),
           actions: [

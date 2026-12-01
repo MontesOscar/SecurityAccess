@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/presentation/auth_gate.dart';
+import 'package:security_access/presentation/comun/marco_telefono.dart';
+import 'package:security_access/presentation/comun/tema_app.dart';
 import 'package:security_access/presentation/session/vigilar_inactividad.dart';
 
 class SecurityAccessApp extends StatelessWidget {
@@ -15,13 +18,21 @@ class SecurityAccessApp extends StatelessWidget {
       child: MaterialApp(
         navigatorKey: dependencias.navigatorKey,
         title: 'Security Access',
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF143D59)),
-          useMaterial3: true,
-        ),
+        theme: temaSecurityAccess(),
         home: const AuthGate(),
         builder: (context, child) {
-          return VigilarInactividad(child: child ?? const SizedBox.shrink());
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: const SystemUiOverlayStyle(
+              statusBarColor: Colors.transparent,
+              statusBarIconBrightness: Brightness.dark,
+              statusBarBrightness: Brightness.light,
+              systemNavigationBarColor: Color(0xFFF7F7F8),
+              systemNavigationBarIconBrightness: Brightness.dark,
+            ),
+            child: VigilarInactividad(
+              child: MarcoTelefono(child: child ?? const SizedBox.shrink()),
+            ),
+          );
         },
       ),
     );

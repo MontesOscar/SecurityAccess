@@ -38,7 +38,7 @@ Future<ResultadoCompartirQr> compartirPng({
     ..href = Uri.dataFromBytes(png, mimeType: 'image/png').toString()
     ..download = nombre
     ..style.display = 'none';
-  document.body?.children.add(enlace);
+  document.body?.appendChild(enlace);
   enlace.click();
   enlace.remove();
   return ResultadoCompartirQr.descarga;

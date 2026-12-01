@@ -40,10 +40,7 @@ class _RecuperarContrasenaPageState extends State<RecuperarContrasenaPage> {
             key: const Key('campo-correo-recuperacion'),
             controller: _correo,
             keyboardType: TextInputType.emailAddress,
-            decoration: const InputDecoration(
-              labelText: 'Correo',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Correo'),
           ),
           const SizedBox(height: 12),
           FilledButton(
@@ -62,20 +59,14 @@ class _RecuperarContrasenaPageState extends State<RecuperarContrasenaPage> {
             TextField(
               key: const Key('campo-codigo-recuperacion'),
               controller: _codigo,
-              decoration: const InputDecoration(
-                labelText: 'Código',
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Código'),
             ),
             const SizedBox(height: 12),
             TextField(
               key: const Key('campo-contrasena-nueva'),
               controller: _nueva,
               obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'Nueva contraseña',
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Nueva contraseña'),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -84,7 +75,6 @@ class _RecuperarContrasenaPageState extends State<RecuperarContrasenaPage> {
               obscureText: true,
               decoration: const InputDecoration(
                 labelText: 'Confirmar contraseña',
-                border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 12),

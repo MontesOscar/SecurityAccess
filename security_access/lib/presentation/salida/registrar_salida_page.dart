@@ -60,7 +60,6 @@ class _RegistrarSalidaPageState extends State<RegistrarSalidaPage> {
                     controller: _codigo,
                     decoration: const InputDecoration(
                       labelText: 'Código leído',
-                      border: OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),

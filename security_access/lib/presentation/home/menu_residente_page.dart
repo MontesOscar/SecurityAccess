@@ -11,12 +11,11 @@ class MenuResidentePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MenuRolPage(
       key: const Key('menu-residente'),
-      titulo: 'Menú del residente',
-      descripcion: 'Crea invitaciones con código QR y consulta las visitas de tu vivienda.',
       acciones: [
         MenuAccion(
           key: const Key('abrir-invitaciones'),
           etiqueta: 'Invitaciones',
+          detalle: 'Crea y comparte el código QR',
           icono: Icons.qr_code_2_outlined,
           alPresionar: (context) {
             Navigator.of(context).push(
@@ -29,7 +28,8 @@ class MenuResidentePage extends StatelessWidget {
         MenuAccion(
           key: const Key('abrir-historial'),
           etiqueta: 'Historial de visitas',
-          icono: Icons.history,
+          detalle: 'Accesos de tu vivienda',
+          icono: Icons.history_outlined,
           alPresionar: (context) {
             Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -41,6 +41,7 @@ class MenuResidentePage extends StatelessWidget {
         MenuAccion(
           key: const Key('abrir-notificaciones'),
           etiqueta: 'Notificaciones',
+          detalle: 'Avisos de entrada y salida',
           icono: Icons.notifications_outlined,
           alPresionar: (context) {
             Navigator.of(context).push(

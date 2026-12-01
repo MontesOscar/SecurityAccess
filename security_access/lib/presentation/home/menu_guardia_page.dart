@@ -11,13 +11,12 @@ class MenuGuardiaPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MenuRolPage(
       key: const Key('menu-guardia'),
-      titulo: 'Menú del guardia',
-      descripcion: 'Registra la entrada y la salida de los visitantes y consulta quién sigue dentro.',
       acciones: [
         MenuAccion(
           key: const Key('abrir-registrar-entrada'),
           etiqueta: 'Registrar entrada',
-          icono: Icons.qr_code_scanner,
+          detalle: 'Lee el código del visitante',
+          icono: Icons.login_outlined,
           alPresionar: (context) {
             Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -29,7 +28,8 @@ class MenuGuardiaPage extends StatelessWidget {
         MenuAccion(
           key: const Key('abrir-registrar-salida'),
           etiqueta: 'Registrar salida',
-          icono: Icons.logout,
+          detalle: 'Cierra la visita con el QR',
+          icono: Icons.logout_outlined,
           alPresionar: (context) {
             Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -41,6 +41,7 @@ class MenuGuardiaPage extends StatelessWidget {
         MenuAccion(
           key: const Key('abrir-visitas-dentro'),
           etiqueta: 'Visitas dentro',
+          detalle: 'Quienes aún no han salido',
           icono: Icons.groups_outlined,
           alPresionar: (context) {
             Navigator.of(context).push(

@@ -14,7 +14,7 @@ Future<void> descargarArchivoCsv({
     ).toString()
     ..download = nombre
     ..style.display = 'none';
-  document.body?.children.add(enlace);
+  document.body?.appendChild(enlace);
   enlace.click();
   enlace.remove();
 }

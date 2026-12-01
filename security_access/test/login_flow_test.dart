@@ -104,7 +104,7 @@ void main() {
       );
 
       expect(find.byKey(const Key('menu-administrador')), findsOneWidget);
-      expect(find.text('Bienvenido, Ana Administradora'), findsOneWidget);
+      expect(find.text('Hola, Ana'), findsOneWidget);
       expect(find.byKey(const Key('menu-residente')), findsNothing);
       expect(find.byKey(const Key('menu-guardia')), findsNothing);
     },
@@ -120,7 +120,7 @@ void main() {
     );
 
     expect(find.byKey(const Key('menu-residente')), findsOneWidget);
-    expect(find.text('Bienvenido, Luis Residente'), findsOneWidget);
+    expect(find.text('Hola, Luis'), findsOneWidget);
   });
 
   testWidgets('el guardia entra a su menú', (tester) async {
@@ -133,7 +133,7 @@ void main() {
     );
 
     expect(find.byKey(const Key('menu-guardia')), findsOneWidget);
-    expect(find.text('Bienvenido, Marta Guardia'), findsOneWidget);
+    expect(find.text('Hola, Marta'), findsOneWidget);
   });
 
   testWidgets('recuperar contraseña abre la pantalla prevista', (tester) async {
@@ -168,7 +168,7 @@ void main() {
 
       expect(find.byKey(const Key('boton-iniciar-sesion')), findsOneWidget);
       expect(find.byKey(const Key('menu-administrador')), findsNothing);
-      expect(find.text('Bienvenido, Ana Administradora'), findsNothing);
+      expect(find.text('Hola, Ana'), findsNothing);
 
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
       expect(navigator.canPop(), isFalse);

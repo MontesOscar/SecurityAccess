@@ -66,7 +66,6 @@ class _RegistrarEntradaPageState extends State<RegistrarEntradaPage> {
                     controller: _codigo,
                     decoration: const InputDecoration(
                       labelText: 'Código leído',
-                      border: OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -106,9 +105,9 @@ class _RegistrarEntradaPageState extends State<RegistrarEntradaPage> {
                   DropdownButtonFormField<TipoIdentificacion>(
                     key: const Key('selector-tipo-identificacion'),
                     initialValue: estado.tipo,
+                    isExpanded: true,
                     decoration: const InputDecoration(
                       labelText: 'Tipo de identificación *',
-                      border: OutlineInputBorder(),
                     ),
                     items: [
                       for (final tipo in TipoIdentificacion.values)
@@ -125,7 +124,6 @@ class _RegistrarEntradaPageState extends State<RegistrarEntradaPage> {
                     controller: _numero,
                     decoration: const InputDecoration(
                       labelText: 'Número de identificación *',
-                      border: OutlineInputBorder(),
                     ),
                     onChanged: viewModel.cambiarNumero,
                   ),
@@ -238,10 +236,8 @@ class _DialogoRechazoState extends State<_DialogoRechazo> {
           DropdownButtonFormField<MotivoRechazo>(
             key: const Key('selector-motivo-rechazo'),
             initialValue: _motivo,
-            decoration: const InputDecoration(
-              labelText: 'Motivo *',
-              border: OutlineInputBorder(),
-            ),
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: 'Motivo *'),
             items: [
               for (final motivo in MotivoRechazo.values)
                 DropdownMenuItem(value: motivo, child: Text(motivo.etiqueta)),
@@ -253,10 +249,7 @@ class _DialogoRechazoState extends State<_DialogoRechazo> {
             TextField(
               key: const Key('campo-descripcion-rechazo'),
               controller: _descripcion,
-              decoration: const InputDecoration(
-                labelText: 'Descripción *',
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Descripción *'),
               onChanged: (_) => setState(() {}),
             ),
           ],

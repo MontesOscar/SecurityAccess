@@ -42,7 +42,6 @@ class FormularioVivienda extends StatelessWidget {
           decoration: InputDecoration(
             labelText: 'Número de vivienda *',
             errorText: errorNumero,
-            border: const OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 16),
@@ -55,7 +54,6 @@ class FormularioVivienda extends StatelessWidget {
           decoration: InputDecoration(
             labelText: 'Dirección o referencia *',
             errorText: errorDireccion,
-            border: const OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 16),
@@ -66,7 +64,6 @@ class FormularioVivienda extends StatelessWidget {
           decoration: const InputDecoration(
             labelText: 'Residente asignado',
             helperText: 'El residente se asigna al crear o editar el usuario.',
-            border: OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 20),

@@ -52,37 +52,26 @@ class _ReporteAccesosPageState extends State<ReporteAccesosPage> {
           TextField(
             key: const Key('campo-vivienda-reporte'),
             controller: _vivienda,
-            decoration: const InputDecoration(
-              labelText: 'Vivienda',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Vivienda'),
           ),
           const SizedBox(height: 12),
           TextField(
             key: const Key('campo-desde-reporte'),
             controller: _desde,
-            decoration: const InputDecoration(
-              labelText: 'Desde (dd/MM/aaaa)',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Desde (dd/MM/aaaa)'),
           ),
           const SizedBox(height: 12),
           TextField(
             key: const Key('campo-hasta-reporte'),
             controller: _hasta,
-            decoration: const InputDecoration(
-              labelText: 'Hasta (dd/MM/aaaa)',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Hasta (dd/MM/aaaa)'),
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String?>(
             key: ValueKey('estado-${_estado ?? 'todos'}'),
             initialValue: _estado,
-            decoration: const InputDecoration(
-              labelText: 'Estado',
-              border: OutlineInputBorder(),
-            ),
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: 'Estado'),
             items: [
               const DropdownMenuItem(value: null, child: Text('Todos')),
               DropdownMenuItem(
@@ -208,24 +197,35 @@ class _TarjetaReporte extends StatelessWidget {
         : formatearFechaHora(fila.salida!);
     return Card(
       key: Key('fila-reporte-${fila.id}'),
-      child: ListTile(
-        title: Text('${fila.visitante} · Vivienda ${fila.viviendaNumero}'),
-        subtitle: Text(
-          'Entrada: $entrada\nSalida: $salida\n'
-          'Guardia: ${fila.guardia}\n'
-          '${fila.identificacion.isEmpty ? '' : 'Identificación: ${fila.identificacion}\n'}'
-          'Estado: ${fila.estado}',
-        ),
-        isThreeLine: true,
-        trailing: fila.sinSalida
-            ? Text(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${fila.visitante} · Vivienda ${fila.viviendaNumero}',
+              style: tema.textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Entrada: $entrada\nSalida: $salida\n'
+              'Guardia: ${fila.guardia}\n'
+              '${fila.identificacion.isEmpty ? '' : 'Identificación: ${fila.identificacion}\n'}'
+              'Estado: ${fila.estado}',
+              style: tema.textTheme.bodySmall,
+            ),
+            if (fila.sinSalida) ...[
+              const SizedBox(height: 8),
+              Text(
                 'Sin salida',
                 key: Key('marca-sin-salida-${fila.id}'),
                 style: tema.textTheme.labelLarge?.copyWith(
                   color: tema.colorScheme.error,
                 ),
-              )
-            : null,
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }

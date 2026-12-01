@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/domain/entities/notificacion.dart';
+import 'package:security_access/domain/entities/tipo_notificacion.dart';
+import 'package:security_access/presentation/comun/tema_app.dart';
 
 class NotificacionesPage extends StatefulWidget {
   const NotificacionesPage({super.key});
@@ -47,6 +49,17 @@ class _NotificacionesPageState extends State<NotificacionesPage> {
                 Card(
                   key: Key('notificacion-${aviso.id}'),
                   child: ListTile(
+                    leading: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: fondoMarca,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: SizedBox(
+                        width: 40,
+                        height: 40,
+                        child: Icon(_icono(aviso.tipo), size: 20, color: marca),
+                      ),
+                    ),
                     title: Text(aviso.tipo.etiqueta),
                     subtitle: Text(aviso.texto),
                   ),
@@ -57,4 +70,12 @@ class _NotificacionesPageState extends State<NotificacionesPage> {
       ),
     );
   }
+}
+
+IconData _icono(TipoNotificacion tipo) {
+  return switch (tipo) {
+    TipoNotificacion.entrada => Icons.login_outlined,
+    TipoNotificacion.salida => Icons.logout_outlined,
+    TipoNotificacion.rechazo => Icons.block_outlined,
+  };
 }
