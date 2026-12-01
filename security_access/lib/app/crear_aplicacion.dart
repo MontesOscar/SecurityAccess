@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/data/correo/envio_codigo_emailjs.dart';
+import 'package:security_access/data/red/cliente_api.dart';
+import 'package:security_access/data/repositories/http_codigos_recuperacion.dart';
+import 'package:security_access/data/repositories/http_datos_repository.dart';
 import 'package:security_access/data/repositories/in_memory_auditoria_repository.dart';
 import 'package:security_access/data/repositories/http_auth_repository.dart';
 import 'package:security_access/data/repositories/in_memory_auth_repository.dart';
+import 'package:security_access/domain/repositories/auditoria_repository.dart';
 import 'package:security_access/domain/repositories/auth_repository.dart';
+import 'package:security_access/domain/repositories/invitacion_repository.dart';
 import 'package:security_access/data/repositories/in_memory_invitacion_repository.dart';
 import 'package:security_access/data/repositories/in_memory_vivienda_repository.dart';
+import 'package:security_access/domain/repositories/vivienda_repository.dart';
 import 'package:security_access/data/seed/cuentas_semilla.dart';
 import 'package:security_access/domain/services/envio_codigo_recuperacion.dart';
 import 'package:security_access/domain/entities/invitacion.dart';
@@ -58,15 +64,23 @@ SecurityAccessApp crearAplicacion({
   Duration inactividad = const Duration(minutes: 15),
   String? apiBaseUrl,
 }) {
-  final AuthRepository repositorio = apiBaseUrl == null || apiBaseUrl.isEmpty
+  final url = apiBaseUrl;
+  final ClienteApi? api = url == null || url.isEmpty
+      ? null
+      : ClienteApi(base: Uri.parse(url));
+  final AuthRepository repositorio = api == null
       ? InMemoryAuthRepository(CuentasSemilla.registros)
-      : HttpAuthRepository(base: Uri.parse(apiBaseUrl));
-  final viviendas = InMemoryViviendaRepository(viviendasIniciales);
-  final invitaciones = InMemoryInvitacionRepository(
-    invitaciones: invitacionesIniciales,
-    visitas: visitasIniciales,
-    notificaciones: notificacionesIniciales,
-  );
+      : HttpAuthRepository(base: api.base, api: api);
+  final ViviendaRepository viviendas = api == null
+      ? InMemoryViviendaRepository(viviendasIniciales)
+      : HttpViviendaRepository(api);
+  final InvitacionRepository invitaciones = api == null
+      ? InMemoryInvitacionRepository(
+          invitaciones: invitacionesIniciales,
+          visitas: visitasIniciales,
+          notificaciones: notificacionesIniciales,
+        )
+      : HttpInvitacionRepository(api);
   final consultarViviendas = ConsultarViviendas(viviendas);
   final asignacion = AsignacionVivienda(viviendas);
   final listarViviendasDisponibles = ListarViviendasDisponibles(
@@ -74,9 +88,9 @@ SecurityAccessApp crearAplicacion({
   );
   final leerQr = LeerQr(invitaciones, viviendas);
   final notificar = NotificarEventoVisita(invitaciones, viviendas);
-  final auditoriaRepositorio = InMemoryAuditoriaRepository(
-    registros: auditoriaInicial,
-  );
+  final AuditoriaRepository auditoriaRepositorio = api == null
+      ? InMemoryAuditoriaRepository(registros: auditoriaInicial)
+      : HttpAuditoriaRepository(api);
   final auditoria = RegistrarAuditoria(auditoriaRepositorio);
   final consultarReporte = ConsultarReporteAccesos(invitaciones, repositorio);
   return SecurityAccessApp(
@@ -140,6 +154,7 @@ SecurityAccessApp crearAplicacion({
       recuperarContrasena: RecuperarContrasena(
         repositorio,
         envio: envioRecuperacion ?? const EnvioCodigoEmailJs(),
+        codigos: api == null ? null : HttpCodigosRecuperacion(api),
       ),
       consultarNotificaciones: ConsultarNotificaciones(invitaciones),
       consultarReporteAccesos: consultarReporte,

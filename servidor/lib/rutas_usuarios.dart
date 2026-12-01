@@ -35,6 +35,30 @@ Handler rutasUsuarios(AlmacenUsuarios almacen) {
     ..post('/usuarios/reservar', (Request request) async {
       return _json(200, {'id': await almacen.reservarId()});
     })
+    ..post('/usuarios/recuperacion/consultar', (Request request) async {
+      final cuerpo = await _leer(request);
+      final registro = await almacen.buscarCodigoRecuperacion(
+        _texto(cuerpo, 'codigo'),
+      );
+      if (registro == null) {
+        return _json(404, {'mensaje': 'No encontramos lo que buscabas.'});
+      }
+      return _json(200, {'correo': registro.correo, 'vence': registro.vence});
+    })
+    ..post('/usuarios/recuperacion/consumir', (Request request) async {
+      final cuerpo = await _leer(request);
+      await almacen.consumirCodigoRecuperacion(_texto(cuerpo, 'codigo'));
+      return _json(200, {'consumido': true});
+    })
+    ..post('/usuarios/recuperacion', (Request request) async {
+      final cuerpo = await _leer(request);
+      await almacen.guardarCodigoRecuperacion(
+        codigo: _texto(cuerpo, 'codigo'),
+        correo: _texto(cuerpo, 'correo'),
+        vence: _texto(cuerpo, 'vence'),
+      );
+      return _json(200, {'guardado': true});
+    })
     ..post('/usuarios/contrasena', (Request request) async {
       final cuerpo = await _leer(request);
       await almacen.cambiarContrasena(
@@ -102,7 +126,7 @@ Handler rutasUsuarios(AlmacenUsuarios almacen) {
 
 const _cors = {
   'access-control-allow-origin': '*',
-  'access-control-allow-methods': 'GET, POST, PATCH, OPTIONS',
+  'access-control-allow-methods': 'GET, POST, PUT, PATCH, OPTIONS',
   'access-control-allow-headers': 'content-type',
   'content-type': 'application/json; charset=utf-8',
 };

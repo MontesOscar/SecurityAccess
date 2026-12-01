@@ -11,6 +11,7 @@ class _Guardado {
 
 class AlmacenUsuariosMemoria implements AlmacenUsuarios {
   final List<_Guardado> _registros = [];
+  final Map<String, CodigoRecuperacionRegistro> _codigos = {};
   var _secuencia = 0;
 
   @override
@@ -108,6 +109,30 @@ class AlmacenUsuariosMemoria implements AlmacenUsuarios {
       return;
     }
     registro.contrasenaHash = hashContrasena(contrasena);
+  }
+
+  @override
+  Future<void> guardarCodigoRecuperacion({
+    required String codigo,
+    required String correo,
+    required String vence,
+  }) async {
+    _codigos[hashContrasena(codigo)] = CodigoRecuperacionRegistro(
+      correo: correo,
+      vence: vence,
+    );
+  }
+
+  @override
+  Future<CodigoRecuperacionRegistro?> buscarCodigoRecuperacion(
+    String codigo,
+  ) async {
+    return _codigos[hashContrasena(codigo)];
+  }
+
+  @override
+  Future<void> consumirCodigoRecuperacion(String codigo) async {
+    _codigos.remove(hashContrasena(codigo));
   }
 
   _Guardado? _buscar(String correo) {

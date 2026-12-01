@@ -1,20 +1,24 @@
 import 'dart:io';
 
+import 'package:servidor/almacen_datos_mysql.dart';
 import 'package:servidor/almacen_usuarios_mysql.dart';
 import 'package:servidor/configuracion.dart';
-import 'package:servidor/rutas_usuarios.dart';
+import 'package:servidor/rutas_aplicacion.dart';
 import 'package:shelf/shelf_io.dart' as shelf_io;
 
 Future<void> main() async {
   final configuracion = Configuracion.leer();
-  final almacen = AlmacenUsuariosMysql(configuracion);
+  final usuarios = AlmacenUsuariosMysql(configuracion);
+  final viviendas = AlmacenViviendasMysql(configuracion);
+  final accesos = AlmacenAccesosMysql(configuracion);
+  final auditoria = AlmacenAuditoriaMysql(configuracion);
   try {
-    await almacen.preparar();
+    await usuarios.preparar();
+    await viviendas.preparar();
+    await accesos.preparar();
+    await auditoria.preparar();
   } on Object catch (error) {
-    final texto = error.toString().replaceAll(
-      configuracion.contrasena,
-      '***',
-    );
+    final texto = error.toString().replaceAll(configuracion.contrasena, '***');
     stderr.writeln(
       'No se pudo abrir MySQL. Revisa usuario y contraseña en config.json.',
     );
@@ -24,11 +28,14 @@ Future<void> main() async {
   }
 
   final servidor = await shelf_io.serve(
-    rutasUsuarios(almacen),
+    rutasAplicacion(
+      usuarios: usuarios,
+      viviendas: viviendas,
+      accesos: accesos,
+      auditoria: auditoria,
+    ),
     InternetAddress.anyIPv4,
     configuracion.puertoApi,
   );
-  stdout.writeln(
-    'API de usuarios en http://${servidor.address.host}:${servidor.port}',
-  );
+  stdout.writeln('API en http://${servidor.address.host}:${servidor.port}');
 }
