@@ -29,3 +29,9 @@ class ViviendaEdicionNoDisponible extends ResultadoEditarUsuario {
 class UsuarioEdicionNoEncontrado extends ResultadoEditarUsuario {
   const UsuarioEdicionNoEncontrado();
 }
+
+class UsuarioInactivoNoAsignable extends ResultadoEditarUsuario {
+  const UsuarioInactivoNoAsignable();
+
+  static const mensaje = 'Un usuario inactivo no puede tener una vivienda';
+}

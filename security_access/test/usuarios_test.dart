@@ -261,6 +261,24 @@ void main() {
     },
   );
 
+  test('un usuario inactivo no puede recibir una vivienda', () async {
+    final resultado = await editar(
+      id: 'usr-inactivo',
+      nombre: 'Pedro Inactivo',
+      telefono: '555',
+      rol: RolUsuario.residente,
+      viviendaId: 'viv-101',
+      confirmarCambioVivienda: true,
+    );
+
+    expect(resultado, isA<UsuarioInactivoNoAsignable>());
+    expect(
+      (await viviendas.buscarPorId('viv-101'))!.estado,
+      EstadoVivienda.disponible,
+    );
+    expect((await usuarios.buscarPorId('usr-inactivo'))!.viviendaId, isNull);
+  });
+
   test(
     'la consulta ordena por nombre, filtra y no expone contraseñas',
     () async {

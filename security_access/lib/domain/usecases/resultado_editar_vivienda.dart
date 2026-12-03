@@ -21,3 +21,9 @@ class ViviendaEdicionNoEncontrada extends ResultadoEditarVivienda {
 class DatosEdicionInvalidos extends ResultadoEditarVivienda {
   const DatosEdicionInvalidos();
 }
+
+class ResidenteNoAsignable extends ResultadoEditarVivienda {
+  const ResidenteNoAsignable();
+
+  static const mensaje = 'Solo se puede asignar un residente activo';
+}

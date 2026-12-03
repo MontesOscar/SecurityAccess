@@ -16,6 +16,7 @@ class FormularioUsuario extends StatelessWidget {
     required this.onRol,
     required this.onVivienda,
     required this.onGuardar,
+    this.puedeAsignarVivienda = true,
     this.errorNombre,
     this.errorCorreo,
     this.errorTelefono,
@@ -36,6 +37,7 @@ class FormularioUsuario extends StatelessWidget {
   final bool correoBloqueado;
   final bool guardando;
   final String textoBoton;
+  final bool puedeAsignarVivienda;
   final ValueChanged<RolUsuario?> onRol;
   final ValueChanged<String?> onVivienda;
   final VoidCallback onGuardar;
@@ -102,7 +104,7 @@ class FormularioUsuario extends StatelessWidget {
           ],
           onChanged: guardando ? null : onRol,
         ),
-        if (esResidente) ...[
+        if (esResidente && puedeAsignarVivienda) ...[
           const SizedBox(height: 16),
           KeyedSubtree(
             key: const Key('selector-vivienda'),
