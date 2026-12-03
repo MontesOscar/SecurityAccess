@@ -76,6 +76,7 @@ class _EditarUsuarioPageState extends State<EditarUsuarioPage> {
                   viviendaId: estado.viviendaId,
                   viviendas: estado.viviendas,
                   correoBloqueado: true,
+                  puedeAsignarVivienda: widget.usuario.estaActivo,
                   guardando: estado.guardando,
                   textoBoton: 'Guardar cambios',
                   errorNombre: estado.errorNombre,

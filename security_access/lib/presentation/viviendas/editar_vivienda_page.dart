@@ -30,11 +30,17 @@ class _EditarViviendaPageState extends State<EditarViviendaPage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _viewModel ??= EditarViviendaViewModel(
-      editar: DependenciasApp.of(context).editarVivienda,
+    if (_viewModel != null) {
+      return;
+    }
+    final dependencias = DependenciasApp.of(context);
+    _viewModel = EditarViviendaViewModel(
+      editar: dependencias.editarVivienda,
+      consultarUsuarios: dependencias.consultarUsuarios,
       vivienda: widget.vivienda,
-      responsable: DependenciasApp.of(context).session.usuario,
+      responsable: dependencias.session.usuario,
     );
+    _viewModel!.cargar();
   }
 
   @override
@@ -66,7 +72,11 @@ class _EditarViviendaPageState extends State<EditarViviendaPage> {
                 guardando: estado.guardando,
                 textoBoton: 'Guardar cambios',
                 errorDireccion: estado.errorDireccion,
+                errorResidente: estado.errorResidente,
                 alCambiarDireccion: viewModel.corregirDireccion,
+                residentes: estado.cargado ? estado.residentes : null,
+                residenteId: estado.residenteId,
+                onResidente: viewModel.seleccionarResidente,
                 onGuardar: _guardar,
               ),
             );
@@ -77,7 +87,41 @@ class _EditarViviendaPageState extends State<EditarViviendaPage> {
   }
 
   Future<void> _guardar() async {
-    final actualizada = await _viewModel!.guardar(_direccion.text);
+    final viewModel = _viewModel!;
+    var confirmar = false;
+    if (viewModel.cambiaResidente) {
+      final acepta = await showDialog<bool>(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: const Text('Confirmar cambio'),
+            content: const Text(
+              'La vivienda anterior del nuevo residente quedará Disponible y el residente anterior perderá el acceso a esta vivienda.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: const Text('Cancelar'),
+              ),
+              FilledButton(
+                key: const Key('confirmar-cambio-residente'),
+                onPressed: () => Navigator.of(context).pop(true),
+                child: const Text('Confirmar'),
+              ),
+            ],
+          );
+        },
+      );
+      if (acepta != true || !mounted) {
+        return;
+      }
+      confirmar = true;
+    }
+
+    final actualizada = await viewModel.guardar(
+      _direccion.text,
+      confirmarCambioResidente: confirmar,
+    );
     if (!actualizada || !mounted) {
       return;
     }
