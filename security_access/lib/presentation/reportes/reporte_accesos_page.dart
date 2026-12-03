@@ -159,7 +159,14 @@ class _ReporteAccesosPageState extends State<ReporteAccesosPage> {
     }
     switch (resultado) {
       case ExportacionLista(:final nombre, :final contenido):
-        await descargarCsv(nombre: nombre, contenido: contenido);
+        try {
+          await descargarCsv(nombre: nombre, contenido: contenido);
+        } on Exception {
+          if (mounted) {
+            mostrarAviso(context, 'No se pudo descargar el reporte');
+          }
+          return;
+        }
         if (mounted) {
           mostrarAviso(context, ExportacionLista.mensaje);
         }
