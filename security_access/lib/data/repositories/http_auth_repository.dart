@@ -49,6 +49,30 @@ class HttpAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<Autenticacion> autenticar({
+    required String correo,
+    required String contrasena,
+  }) async {
+    final respuesta = await _api.enviar(
+      metodo: 'POST',
+      ruta: 'sesion',
+      cuerpo: {'correo': correo, 'contrasena': contrasena},
+    );
+    if (respuesta.codigo == 401) {
+      // La API no dice si el correo existe: así no sirve para adivinar cuentas.
+      return const Autenticacion(usuario: null, coincide: false);
+    }
+    _exigir(respuesta, 200);
+    final cuerpo = _mapa(respuesta.cuerpo);
+    final token = cuerpo['token'];
+    _api.token = token is String && token.isNotEmpty ? token : null;
+    return Autenticacion(
+      usuario: usuarioDesdeJson(_mapa(cuerpo['usuario'])),
+      coincide: true,
+    );
+  }
+
+  @override
   Future<bool> contrasenaCoincide({
     required String correo,
     required String contrasena,
@@ -109,6 +133,16 @@ class HttpAuthRepository implements AuthRepository {
   @override
   Future<void> cerrarSesion() async {
     sesionActual = null;
+    if (_api.token == null) {
+      return;
+    }
+    try {
+      await _api.enviar(metodo: 'POST', ruta: 'sesion/cerrar', cuerpo: {});
+    } on FallaRed {
+      // Si no hay red, el token vence solo en el servidor.
+    } finally {
+      _api.token = null;
+    }
   }
 
   @override

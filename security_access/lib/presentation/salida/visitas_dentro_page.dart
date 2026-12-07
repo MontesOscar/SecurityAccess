@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:security_access/presentation/comun/campos_fecha_hora.dart';
 import 'package:security_access/app/dependencias_app.dart';
-import 'package:security_access/domain/usecases/registrar_salida.dart';
 import 'package:security_access/domain/usecases/resultado_registrar_salida.dart';
 import 'package:security_access/presentation/comun/fecha_hora.dart';
 import 'package:security_access/presentation/comun/mostrar_aviso.dart';
@@ -62,12 +62,11 @@ class _VisitasDentroPageState extends State<VisitasDentroPage> {
                 onSubmitted: (_) => _filtrar(viewModel),
               ),
               const SizedBox(height: 12),
-              TextField(
+              CampoFecha(
                 key: const Key('campo-fecha-visita'),
                 controller: _fecha,
-                decoration: const InputDecoration(
-                  labelText: 'Fecha de entrada (dd/MM/aaaa)',
-                ),
+                etiqueta: 'Fecha de entrada',
+                borrable: true,
               ),
               const SizedBox(height: 12),
               FilledButton(

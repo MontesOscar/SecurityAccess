@@ -147,7 +147,7 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('pagina-recuperar-contrasena')), findsNothing);

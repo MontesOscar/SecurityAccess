@@ -4,6 +4,7 @@ import 'package:servidor/almacen_datos_mysql.dart';
 import 'package:servidor/almacen_usuarios_mysql.dart';
 import 'package:servidor/configuracion.dart';
 import 'package:servidor/rutas_aplicacion.dart';
+import 'package:servidor/seguridad.dart';
 import 'package:shelf/shelf_io.dart' as shelf_io;
 
 Future<void> main() async {
@@ -33,6 +34,13 @@ Future<void> main() async {
       viviendas: viviendas,
       accesos: accesos,
       auditoria: auditoria,
+      envio: EnvioEmailJs(
+        servicio: configuracion.emailjsServicio,
+        plantilla: configuracion.emailjsPlantilla,
+        clavePublica: configuracion.emailjsClavePublica,
+        clavePrivada: configuracion.emailjsClavePrivada,
+      ),
+      mostrarCodigoSiFallaCorreo: configuracion.mostrarCodigoSiFallaCorreo,
     ),
     InternetAddress.anyIPv4,
     configuracion.puertoApi,

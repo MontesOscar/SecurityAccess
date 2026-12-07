@@ -5,9 +5,8 @@ import 'package:security_access/domain/entities/rol_usuario.dart';
 
 void main() {
   Future<void> cerrarAviso(WidgetTester tester) async {
-    ScaffoldMessenger.of(
-      tester.element(find.byType(Scaffold).first),
-    ).hideCurrentSnackBar();
+    ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first))
+        .hideCurrentSnackBar();
     await tester.pumpAndSettle();
   }
 
@@ -71,7 +70,7 @@ void main() {
       );
       await tester.tap(find.byKey(const Key('boton-guardar-vivienda')));
       await tester.pumpAndSettle();
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
 
       await tocar(tester, const Key('abrir-usuarios'));
@@ -94,12 +93,12 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('Usuario registrado correctamente'), findsWidgets);
-    expect(find.text('Contraseña inicial: Acceso123'), findsWidgets);
-    await cerrarAviso(tester);
+      expect(find.text('Usuario registrado correctamente'), findsWidgets);
+      expect(find.text('Contraseña inicial: Acceso123'), findsWidgets);
+      await cerrarAviso(tester);
       expect(find.text('Vivienda: 101'), findsOneWidget);
 
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await tocar(tester, const Key('abrir-viviendas'));
       expect(
@@ -107,7 +106,7 @@ void main() {
         'Asignada',
       );
       expect(find.text('Responsable: Carlos Residente'), findsOneWidget);
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await salir(tester);
 
@@ -133,7 +132,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.text('Usuario desactivado correctamente'), findsWidgets);
-    await cerrarAviso(tester);
+      await cerrarAviso(tester);
       expect(
         tester
             .widget<Text>(
@@ -143,14 +142,14 @@ void main() {
         'Inactivo',
       );
 
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await tocar(tester, const Key('abrir-viviendas'));
       expect(
         tester.widget<Text>(find.byKey(const Key('estado-101'))).data,
         'Disponible',
       );
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await salir(tester);
 
@@ -184,7 +183,7 @@ void main() {
       );
       await tester.tap(find.byKey(const Key('boton-guardar-vivienda')));
       await tester.pumpAndSettle();
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
 
       await tocar(tester, const Key('abrir-usuarios'));
@@ -226,7 +225,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
 
       expect(find.text('Usuario actualizado correctamente'), findsWidgets);
-    await cerrarAviso(tester);
+      await cerrarAviso(tester);
       expect(find.text('Vivienda: 202'), findsOneWidget);
       expect(RolUsuario.residente.etiqueta, 'Residente');
     },

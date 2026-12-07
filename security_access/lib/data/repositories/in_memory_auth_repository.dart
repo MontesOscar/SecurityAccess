@@ -32,6 +32,21 @@ class InMemoryAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<Autenticacion> autenticar({
+    required String correo,
+    required String contrasena,
+  }) async {
+    final usuario = await buscarPorCorreo(correo);
+    return Autenticacion(
+      usuario: usuario,
+      coincide: await contrasenaCoincide(
+        correo: correo,
+        contrasena: contrasena,
+      ),
+    );
+  }
+
+  @override
   Future<bool> contrasenaCoincide({
     required String correo,
     required String contrasena,

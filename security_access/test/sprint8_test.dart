@@ -72,22 +72,22 @@ void main() {
   test(
     'solo el administrador consulta y los filtros acotan el resultado',
     () async {
-    final repositorio = InMemoryAuditoriaRepository();
-    var marca = momento;
-    final auditoria = RegistrarAuditoria(repositorio, ahora: () => marca);
-    await auditoria.anotar(
-      usuario: admin,
-      operacion: 'Crear vivienda',
-      vivienda: '101',
-      resultado: 'Correcto',
-    );
-    marca = momento.add(const Duration(minutes: 5));
-    await auditoria.anotar(
-      usuario: guardia,
-      operacion: 'Registrar entrada',
-      vivienda: '202',
-      resultado: 'Código QR inválido',
-    );
+      final repositorio = InMemoryAuditoriaRepository();
+      var marca = momento;
+      final auditoria = RegistrarAuditoria(repositorio, ahora: () => marca);
+      await auditoria.anotar(
+        usuario: admin,
+        operacion: 'Crear vivienda',
+        vivienda: '101',
+        resultado: 'Correcto',
+      );
+      marca = momento.add(const Duration(minutes: 5));
+      await auditoria.anotar(
+        usuario: guardia,
+        operacion: 'Registrar entrada',
+        vivienda: '202',
+        resultado: 'Código QR inválido',
+      );
       final consultar = ConsultarAuditoria(repositorio);
 
       expect(await consultar(solicitante: guardia), isEmpty);

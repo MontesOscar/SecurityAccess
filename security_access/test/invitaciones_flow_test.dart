@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'ayuda_campos_fecha.dart';
+
 import 'package:security_access/app/crear_aplicacion.dart';
 import 'package:security_access/presentation/invitaciones/compartir_qr.dart';
 import 'package:security_access/presentation/invitaciones/resultado_compartir_qr.dart';
@@ -70,7 +73,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('boton-guardar-vivienda')));
     await tester.pumpAndSettle();
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     await tocar(tester, const Key('abrir-usuarios'));
@@ -93,7 +96,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await cerrarAviso(tester);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await salir(tester);
     await entrar(
@@ -121,19 +124,23 @@ void main() {
         find.byKey(const Key('campo-nombre-visitante')),
         'Ana Visitante',
       );
-      await tester.enterText(
+      await elegirEnCampo(
+        tester,
         find.byKey(const Key('campo-fecha-entrada')),
         fecha(ayer),
       );
-      await tester.enterText(
+      await elegirEnCampo(
+        tester,
         find.byKey(const Key('campo-hora-entrada')),
         '10:00',
       );
-      await tester.enterText(
+      await elegirEnCampo(
+        tester,
         find.byKey(const Key('campo-fecha-salida')),
         fecha(ayer),
       );
-      await tester.enterText(
+      await elegirEnCampo(
+        tester,
         find.byKey(const Key('campo-hora-salida')),
         '12:00',
       );
@@ -142,11 +149,13 @@ void main() {
       expect(find.text('La entrada no puede ser anterior a hoy'), findsWidgets);
 
       final manana = DateTime.now().add(const Duration(days: 1));
-      await tester.enterText(
+      await elegirEnCampo(
+        tester,
         find.byKey(const Key('campo-fecha-entrada')),
         fecha(manana),
       );
-      await tester.enterText(
+      await elegirEnCampo(
+        tester,
         find.byKey(const Key('campo-fecha-salida')),
         fecha(manana),
       );
@@ -213,7 +222,7 @@ void main() {
         'Cancelada',
       );
 
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await tocar(tester, const Key('abrir-historial'));
       expect(find.text('Aún no hay visitas registradas.'), findsOneWidget);
@@ -240,19 +249,26 @@ void main() {
       find.byKey(const Key('campo-nombre-visitante')),
       'Ana Visitante',
     );
-    await tester.enterText(
+    await elegirEnCampo(
+      tester,
       find.byKey(const Key('campo-fecha-entrada')),
       fecha(manana),
     );
-    await tester.enterText(
+    await elegirEnCampo(
+      tester,
       find.byKey(const Key('campo-hora-entrada')),
       '10:00',
     );
-    await tester.enterText(
+    await elegirEnCampo(
+      tester,
       find.byKey(const Key('campo-fecha-salida')),
       fecha(manana),
     );
-    await tester.enterText(find.byKey(const Key('campo-hora-salida')), '12:00');
+    await elegirEnCampo(
+      tester,
+      find.byKey(const Key('campo-hora-salida')),
+      '12:00',
+    );
     await tester.tap(find.byKey(const Key('boton-guardar-invitacion')));
     await tester.pump();
 

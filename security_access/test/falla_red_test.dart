@@ -59,6 +59,14 @@ void main() {
 
 class _AuthQueFalla implements AuthRepository {
   @override
+  Future<Autenticacion> autenticar({
+    required String correo,
+    required String contrasena,
+  }) async {
+    throw const SinConexion();
+  }
+
+  @override
   Future<Usuario?> buscarPorCorreo(String correo) async {
     throw const SinConexion();
   }

@@ -18,9 +18,15 @@ class ClienteApi {
   final Uri base;
   final http.Client _cliente;
 
+  /// Token que entrega la API al iniciar sesión. Viaja en cada petición.
+  String? token;
+
   static const _espera = Duration(seconds: 12);
-  static const _encabezados = {
+  Map<String, String> get _encabezados => {
     'content-type': 'application/json; charset=utf-8',
+    // Sin esto ngrok puede responder con su página de aviso en vez de la API.
+    'ngrok-skip-browser-warning': 'true',
+    if (token != null) 'authorization': 'Bearer $token',
   };
 
   Future<RespuestaHttp> enviar({

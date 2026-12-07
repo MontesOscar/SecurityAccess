@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Ambiente de producción: la IP real de la API se escribe solo en la máquina que publica
+/ambientes/produccion.json
+
+# Símbolos de depuración del release ofuscado: se resguardan fuera del repositorio
+/simbolos/

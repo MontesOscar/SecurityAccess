@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:security_access/presentation/comun/campos_fecha_hora.dart';
 import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/domain/entities/registro_auditoria.dart';
 import 'package:security_access/presentation/comun/fecha_hora.dart';
+import 'package:security_access/domain/falla_red.dart';
+import 'package:security_access/presentation/comun/mensaje_falla_red.dart';
 import 'package:security_access/presentation/comun/mostrar_aviso.dart';
 
 class AuditoriaPage extends StatefulWidget {
@@ -84,16 +87,18 @@ class _AuditoriaPageState extends State<AuditoriaPage> {
             decoration: const InputDecoration(labelText: 'Vivienda'),
           ),
           const SizedBox(height: 12),
-          TextField(
+          CampoFecha(
             key: const Key('campo-desde-auditoria'),
             controller: _desde,
-            decoration: const InputDecoration(labelText: 'Desde (dd/MM/aaaa)'),
+            etiqueta: 'Desde',
+            borrable: true,
           ),
           const SizedBox(height: 12),
-          TextField(
+          CampoFecha(
             key: const Key('campo-hasta-auditoria'),
             controller: _hasta,
-            decoration: const InputDecoration(labelText: 'Hasta (dd/MM/aaaa)'),
+            etiqueta: 'Hasta',
+            borrable: true,
           ),
           const SizedBox(height: 12),
           FilledButton(
@@ -125,15 +130,24 @@ class _AuditoriaPageState extends State<AuditoriaPage> {
     if (solicitante == null) {
       return;
     }
-    final registros = await DependenciasApp.of(context).consultarAuditoria(
-      solicitante: solicitante,
-      usuario: _usuario.text,
-      rol: _rol ?? '',
-      operacion: _operacion.text,
-      vivienda: _vivienda.text,
-      desde: desde,
-      hasta: hasta,
-    );
+    final List<RegistroAuditoria> registros;
+    try {
+      registros = await DependenciasApp.of(context).consultarAuditoria(
+        solicitante: solicitante,
+        usuario: _usuario.text,
+        rol: _rol ?? '',
+        operacion: _operacion.text,
+        vivienda: _vivienda.text,
+        desde: desde,
+        hasta: hasta,
+      );
+    } on FallaRed catch (falla) {
+      // Antes el error se perdía y la pantalla solo decía que no había registros.
+      if (mounted) {
+        mostrarAviso(context, mensajePara(falla));
+      }
+      return;
+    }
     if (!mounted) {
       return;
     }
@@ -160,7 +174,8 @@ class _TarjetaAuditoria extends StatelessWidget {
       child: ListTile(
         title: Text('${registro.operacion} · ${registro.resultado}'),
         subtitle: Text(
-          '${registro.usuarioNombre} · ${registro.rol}\n'
+          '${registro.usuarioNombre.isEmpty ? 'Sin correo' : registro.usuarioNombre}'
+          ' · ${registro.rol.isEmpty ? 'Usuario desconocido' : registro.rol}\n'
           '${formatearFecha(registro.fecha)} ${formatearHora(registro.fecha)}'
           '${registro.viviendaNumero.isEmpty ? '' : '\nVivienda ${registro.viviendaNumero}'}',
         ),

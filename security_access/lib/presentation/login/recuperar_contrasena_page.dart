@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/domain/usecases/recuperar_contrasena.dart';
 import 'package:security_access/presentation/comun/mostrar_aviso.dart';
@@ -59,7 +60,14 @@ class _RecuperarContrasenaPageState extends State<RecuperarContrasenaPage> {
             TextField(
               key: const Key('campo-codigo-recuperacion'),
               controller: _codigo,
-              decoration: const InputDecoration(labelText: 'Código'),
+              keyboardType: TextInputType.number,
+              maxLength: 6,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              decoration: const InputDecoration(
+                labelText: 'Código',
+                hintText: '6 dígitos',
+                counterText: '',
+              ),
             ),
             const SizedBox(height: 12),
             TextField(

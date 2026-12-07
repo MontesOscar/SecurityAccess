@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/presentation/auth_gate.dart';
@@ -19,6 +20,10 @@ class SecurityAccessApp extends StatelessWidget {
         navigatorKey: dependencias.navigatorKey,
         title: 'Security Access',
         theme: temaSecurityAccess(),
+        // Español de México para el calendario, el reloj y los textos de Material.
+        locale: const Locale('es', 'MX'),
+        supportedLocales: const [Locale('es', 'MX'), Locale('es')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: const AuthGate(),
         builder: (context, child) {
           return AnnotatedRegion<SystemUiOverlayStyle>(

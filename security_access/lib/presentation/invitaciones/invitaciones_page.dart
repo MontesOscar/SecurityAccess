@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:security_access/presentation/comun/campos_fecha_hora.dart';
 import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/domain/entities/estado_invitacion.dart';
 import 'package:security_access/domain/entities/invitacion.dart';
@@ -82,26 +83,20 @@ class _InvitacionesPageState extends State<InvitacionesPage> {
                 ],
               ),
               const SizedBox(height: 16),
-              TextField(
+              CampoFecha(
                 key: const Key('campo-desde-invitacion'),
                 controller: _desde,
-                decoration: InputDecoration(
-                  labelText: 'Desde',
-                  hintText: 'dd/MM/aaaa',
-                  errorText: estado.errorDesde,
-                ),
-                onSubmitted: (_) => _filtrar(),
+                etiqueta: 'Desde',
+                errorText: estado.errorDesde,
+                borrable: true,
               ),
               const SizedBox(height: 16),
-              TextField(
+              CampoFecha(
                 key: const Key('campo-hasta-invitacion'),
                 controller: _hasta,
-                decoration: InputDecoration(
-                  labelText: 'Hasta',
-                  hintText: 'dd/MM/aaaa',
-                  errorText: estado.errorHasta,
-                ),
-                onSubmitted: (_) => _filtrar(),
+                etiqueta: 'Hasta',
+                errorText: estado.errorHasta,
+                borrable: true,
               ),
               const SizedBox(height: 16),
               Align(

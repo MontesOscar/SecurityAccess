@@ -138,7 +138,7 @@ void main() {
       expect(find.text('Salida registrada correctamente'), findsWidgets);
       await cerrarAviso(tester);
 
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await tocar(tester, const Key('abrir-visitas-dentro'));
       expect(find.byKey(const Key('visita-dentro-vis-1')), findsNothing);

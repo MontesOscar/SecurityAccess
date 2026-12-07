@@ -76,7 +76,7 @@ void main() {
     await tester.tap(find.byKey(const Key('boton-guardar-vivienda')));
     await tester.pumpAndSettle();
     expect(find.text('La vivienda ya está registrada'), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     await crearVivienda(tester, numero: '202', direccion: 'Calle Dos');
@@ -99,7 +99,7 @@ void main() {
 
     await tocar(tester, const Key('boton-historial-101'));
     expect(find.text('Aún no hay visitas registradas.'), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     await tocar(tester, const Key('boton-desactivar-202'));

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:security_access/presentation/comun/campos_fecha_hora.dart';
 import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/domain/entities/visita.dart';
 import 'package:security_access/presentation/comun/fecha_hora.dart';
@@ -51,24 +52,20 @@ class _HistorialVisitasPageState extends State<HistorialVisitasPage> {
           return ListView(
             padding: const EdgeInsets.all(24),
             children: [
-              TextField(
+              CampoFecha(
                 key: const Key('campo-desde-historial'),
                 controller: _desde,
-                decoration: InputDecoration(
-                  labelText: 'Desde',
-                  hintText: 'dd/MM/aaaa',
-                  errorText: estado.errorDesde,
-                ),
+                etiqueta: 'Desde',
+                errorText: estado.errorDesde,
+                borrable: true,
               ),
               const SizedBox(height: 12),
-              TextField(
+              CampoFecha(
                 key: const Key('campo-hasta-historial'),
                 controller: _hasta,
-                decoration: InputDecoration(
-                  labelText: 'Hasta',
-                  hintText: 'dd/MM/aaaa',
-                  errorText: estado.errorHasta,
-                ),
+                etiqueta: 'Hasta',
+                errorText: estado.errorHasta,
+                borrable: true,
               ),
               const SizedBox(height: 12),
               Align(

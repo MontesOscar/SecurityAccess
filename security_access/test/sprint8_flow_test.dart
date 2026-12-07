@@ -115,7 +115,7 @@ void main() {
     expect(contenido, contains('Ana Visitante'));
     expect(contenido, contains('Visitante,Vivienda,Entrada'));
 
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('abrir-auditoria')));
     await tester.pumpAndSettle();

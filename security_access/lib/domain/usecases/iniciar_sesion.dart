@@ -26,7 +26,11 @@ class IniciarSesion {
     }
 
     try {
-      final usuario = await _repositorio.buscarPorCorreo(correoNormalizado);
+      final autenticacion = await _repositorio.autenticar(
+        correo: correoNormalizado,
+        contrasena: contrasena,
+      );
+      final usuario = autenticacion.usuario;
       if (usuario == null) {
         await _registrar(
           nombre: correoNormalizado,
@@ -35,11 +39,7 @@ class IniciarSesion {
         return const InicioSesionCredencialesInvalidas();
       }
 
-      final coincide = await _repositorio.contrasenaCoincide(
-        correo: correoNormalizado,
-        contrasena: contrasena,
-      );
-      if (!coincide) {
+      if (!autenticacion.coincide) {
         await _registrar(usuario: usuario, resultado: 'Credenciales inválidas');
         return const InicioSesionCredencialesInvalidas();
       }

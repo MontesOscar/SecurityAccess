@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'ayuda_campos_fecha.dart';
+
 import 'package:security_access/app/crear_aplicacion.dart';
 import 'package:security_access/presentation/entrada/simulador_lectura.dart';
 
@@ -72,7 +75,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('boton-guardar-vivienda')));
     await tester.pumpAndSettle();
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tocar(tester, const Key('abrir-usuarios'));
     await tocar(tester, const Key('boton-nuevo-usuario'));
@@ -94,7 +97,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await cerrarAviso(tester);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await salir(tester);
     await entrar(
@@ -109,24 +112,31 @@ void main() {
       find.byKey(const Key('campo-nombre-visitante')),
       'Ana Visitante',
     );
-    await tester.enterText(
+    await elegirEnCampo(
+      tester,
       find.byKey(const Key('campo-fecha-entrada')),
       fecha(hoy),
     );
-    await tester.enterText(
+    await elegirEnCampo(
+      tester,
       find.byKey(const Key('campo-hora-entrada')),
       '00:00',
     );
-    await tester.enterText(
+    await elegirEnCampo(
+      tester,
       find.byKey(const Key('campo-fecha-salida')),
       fecha(hoy),
     );
-    await tester.enterText(find.byKey(const Key('campo-hora-salida')), '23:59');
+    await elegirEnCampo(
+      tester,
+      find.byKey(const Key('campo-hora-salida')),
+      '23:59',
+    );
     await tester.tap(find.byKey(const Key('boton-guardar-invitacion')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await cerrarAviso(tester);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await salir(tester);
   }
@@ -182,7 +192,7 @@ void main() {
     expect(find.text('Entrada registrada correctamente'), findsWidgets);
     await cerrarAviso(tester);
 
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await salir(tester);
     await entrar(
@@ -214,7 +224,7 @@ void main() {
     expect(find.text('No se pudo leer el código'), findsWidgets);
     expect(find.byKey(const Key('selector-tipo-identificacion')), findsNothing);
 
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tocar(tester, const Key('abrir-registrar-entrada'));
     await tester.enterText(

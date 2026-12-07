@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:security_access/presentation/comun/campos_fecha_hora.dart';
 import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/domain/entities/estado_visita.dart';
 import 'package:security_access/domain/entities/fila_reporte_acceso.dart';
@@ -55,16 +56,18 @@ class _ReporteAccesosPageState extends State<ReporteAccesosPage> {
             decoration: const InputDecoration(labelText: 'Vivienda'),
           ),
           const SizedBox(height: 12),
-          TextField(
+          CampoFecha(
             key: const Key('campo-desde-reporte'),
             controller: _desde,
-            decoration: const InputDecoration(labelText: 'Desde (dd/MM/aaaa)'),
+            etiqueta: 'Desde',
+            borrable: true,
           ),
           const SizedBox(height: 12),
-          TextField(
+          CampoFecha(
             key: const Key('campo-hasta-reporte'),
             controller: _hasta,
-            decoration: const InputDecoration(labelText: 'Hasta (dd/MM/aaaa)'),
+            etiqueta: 'Hasta',
+            borrable: true,
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String?>(

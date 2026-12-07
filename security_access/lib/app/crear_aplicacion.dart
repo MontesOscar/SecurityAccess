@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/data/correo/envio_codigo_emailjs.dart';
 import 'package:security_access/data/red/cliente_api.dart';
-import 'package:security_access/data/repositories/http_codigos_recuperacion.dart';
+import 'package:security_access/data/repositories/http_recuperacion_contrasena.dart';
 import 'package:security_access/data/repositories/http_datos_repository.dart';
 import 'package:security_access/data/repositories/in_memory_auditoria_repository.dart';
 import 'package:security_access/data/repositories/http_auth_repository.dart';
@@ -151,11 +151,12 @@ SecurityAccessApp crearAplicacion({
       ),
       consultarVisitasDentro: ConsultarVisitasDentro(invitaciones),
       cambiarContrasena: CambiarContrasena(repositorio),
-      recuperarContrasena: RecuperarContrasena(
-        repositorio,
-        envio: envioRecuperacion ?? const EnvioCodigoEmailJs(),
-        codigos: api == null ? null : HttpCodigosRecuperacion(api),
-      ),
+      recuperarContrasena: api == null
+          ? RecuperarContrasena(
+              repositorio,
+              envio: envioRecuperacion ?? const EnvioCodigoEmailJs(),
+            )
+          : HttpRecuperarContrasena(repositorio, api),
       consultarNotificaciones: ConsultarNotificaciones(invitaciones),
       consultarReporteAccesos: consultarReporte,
       exportarReporteCsv: ExportarReporteCsv(consultarReporte, auditoria),

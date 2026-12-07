@@ -175,8 +175,10 @@ RegistroAuditoria auditoriaDesdeJson(Map<String, dynamic> json) {
     id: _texto(json, 'id'),
     fecha: _fecha(json['fecha']),
     usuarioId: _opcional(json, 'usuarioId') ?? '',
-    usuarioNombre: _texto(json, 'usuarioNombre'),
-    rol: _texto(json, 'rol'),
+    // Un inicio de sesión fallido con un correo desconocido no tiene rol,
+    // y si el correo venía vacío tampoco tiene nombre.
+    usuarioNombre: _opcional(json, 'usuarioNombre') ?? '',
+    rol: _opcional(json, 'rol') ?? '',
     operacion: _texto(json, 'operacion'),
     viviendaNumero: _opcional(json, 'viviendaNumero') ?? '',
     resultado: _texto(json, 'resultado'),

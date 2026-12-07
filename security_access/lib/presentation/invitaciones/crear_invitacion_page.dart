@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:security_access/presentation/comun/campos_fecha_hora.dart';
 import 'package:security_access/app/dependencias_app.dart';
 import 'package:security_access/presentation/invitaciones/aviso_invitacion.dart';
 import 'package:security_access/presentation/invitaciones/crear_invitacion_view_model.dart';
@@ -68,48 +69,38 @@ class _CrearInvitacionPageState extends State<CrearInvitacionPage> {
                   onChanged: (_) => viewModel.corregirNombre(),
                 ),
                 const SizedBox(height: 16),
-                TextField(
+                CampoFecha(
                   key: const Key('campo-fecha-entrada'),
                   controller: _fechaEntrada,
-                  decoration: InputDecoration(
-                    labelText: 'Fecha de entrada *',
-                    hintText: 'dd/MM/aaaa',
-                    errorText: estado.errorFechaEntrada,
-                  ),
-                  onChanged: (_) => viewModel.corregirFechaEntrada(),
+                  etiqueta: 'Fecha de entrada *',
+                  errorText: estado.errorFechaEntrada,
+                  primera: DateTime.now().subtract(const Duration(days: 1)),
+                  onChanged: viewModel.corregirFechaEntrada,
                 ),
                 const SizedBox(height: 16),
-                TextField(
+                CampoHora(
                   key: const Key('campo-hora-entrada'),
                   controller: _horaEntrada,
-                  decoration: InputDecoration(
-                    labelText: 'Hora de entrada *',
-                    hintText: 'HH:mm',
-                    errorText: estado.errorHoraEntrada,
-                  ),
-                  onChanged: (_) => viewModel.corregirHoraEntrada(),
+                  etiqueta: 'Hora de entrada *',
+                  errorText: estado.errorHoraEntrada,
+                  onChanged: viewModel.corregirHoraEntrada,
                 ),
                 const SizedBox(height: 16),
-                TextField(
+                CampoFecha(
                   key: const Key('campo-fecha-salida'),
                   controller: _fechaSalida,
-                  decoration: InputDecoration(
-                    labelText: 'Fecha de salida *',
-                    hintText: 'dd/MM/aaaa',
-                    errorText: estado.errorFechaSalida,
-                  ),
-                  onChanged: (_) => viewModel.corregirFechaSalida(),
+                  etiqueta: 'Fecha de salida *',
+                  errorText: estado.errorFechaSalida,
+                  primera: DateTime.now().subtract(const Duration(days: 1)),
+                  onChanged: viewModel.corregirFechaSalida,
                 ),
                 const SizedBox(height: 16),
-                TextField(
+                CampoHora(
                   key: const Key('campo-hora-salida'),
                   controller: _horaSalida,
-                  decoration: InputDecoration(
-                    labelText: 'Hora de salida *',
-                    hintText: 'HH:mm',
-                    errorText: estado.errorHoraSalida,
-                  ),
-                  onChanged: (_) => viewModel.corregirHoraSalida(),
+                  etiqueta: 'Hora de salida *',
+                  errorText: estado.errorHoraSalida,
+                  onChanged: viewModel.corregirHoraSalida,
                 ),
                 if (estado.errorGeneral != null) ...[
                   const SizedBox(height: 16),

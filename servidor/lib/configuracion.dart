@@ -9,6 +9,11 @@ class Configuracion {
     required this.contrasena,
     required this.base,
     required this.puertoApi,
+    this.emailjsServicio = 'service_rl8fkxd',
+    this.emailjsPlantilla = 'template_fv0dqo5',
+    this.emailjsClavePublica = 'lG7PUn57LxZI9Q9c_',
+    this.emailjsClavePrivada,
+    this.mostrarCodigoSiFallaCorreo = false,
   });
 
   final String host;
@@ -17,6 +22,16 @@ class Configuracion {
   final String contrasena;
   final String base;
   final int puertoApi;
+
+  // EmailJS se llama desde la API. La clave privada (Account › API keys) es
+  // opcional y no se sube a git; con ella EmailJS acepta llamadas de servidor.
+  final String emailjsServicio;
+  final String emailjsPlantilla;
+  final String emailjsClavePublica;
+  final String? emailjsClavePrivada;
+
+  // Solo para pruebas: si el correo no sale, escribe el código en la consola.
+  final bool mostrarCodigoSiFallaCorreo;
 
   static Configuracion leer() {
     final archivo = File('config.json');
@@ -50,6 +65,15 @@ class Configuracion {
       contrasena: contrasena,
       base: base,
       puertoApi: decodificado['puertoApi'] as int? ?? 8080,
+      emailjsServicio:
+          decodificado['emailjsServicio'] as String? ?? 'service_rl8fkxd',
+      emailjsPlantilla:
+          decodificado['emailjsPlantilla'] as String? ?? 'template_fv0dqo5',
+      emailjsClavePublica:
+          decodificado['emailjsClavePublica'] as String? ?? 'lG7PUn57LxZI9Q9c_',
+      emailjsClavePrivada: decodificado['emailjsClavePrivada'] as String?,
+      mostrarCodigoSiFallaCorreo:
+          decodificado['mostrarCodigoSiFallaCorreo'] as bool? ?? false,
     );
   }
 }

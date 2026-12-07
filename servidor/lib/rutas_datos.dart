@@ -139,7 +139,8 @@ Handler rutasDatos({
 const _cors = {
   'access-control-allow-origin': '*',
   'access-control-allow-methods': 'GET, POST, PUT, PATCH, OPTIONS',
-  'access-control-allow-headers': 'content-type',
+  'access-control-allow-headers':
+      'content-type, authorization, ngrok-skip-browser-warning',
   'content-type': 'application/json; charset=utf-8',
 };
 
