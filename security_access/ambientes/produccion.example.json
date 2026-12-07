@@ -1,0 +1,4 @@
+{
+  "AMBIENTE": "produccion",
+  "API_URL": "http://IP-DE-LA-API:8080/"
+}
