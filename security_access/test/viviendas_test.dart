@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:security_access/data/repositories/in_memory_auth_repository.dart';
 import 'package:security_access/data/repositories/in_memory_vivienda_repository.dart';
+import 'package:security_access/data/seed/cuentas_semilla.dart';
 import 'package:security_access/domain/entities/estado_vivienda.dart';
 import 'package:security_access/domain/entities/vivienda.dart';
 import 'package:security_access/domain/usecases/cambiar_estado_vivienda.dart';
@@ -180,4 +182,66 @@ void main() {
     expect(asignada.estado, EstadoVivienda.asignada);
     expect(asignada.residenteId, 'usr-1');
   });
+
+  test(
+    'reasignar desde la vivienda suelta al anterior y rechaza al inactivo',
+    () async {
+      final cuentas = InMemoryAuthRepository(CuentasSemilla.registros);
+      final editarConCuentas = EditarVivienda(repositorio, usuarios: cuentas);
+      await repositorio.guardar(
+        const Vivienda(
+          id: 'viv-1',
+          numero: '3',
+          direccion: 'Calle 3',
+          estado: EstadoVivienda.asignada,
+          residenteId: 'usr-residente',
+          residenteNombre: 'Luis Residente',
+        ),
+      );
+      await cuentas.actualizar(
+        (await cuentas.buscarPorId('usr-residente'))!.copyWith(
+          viviendaId: 'viv-1',
+          viviendaNumero: '3',
+          limpiarVivienda: true,
+        ),
+      );
+
+      final inactivo = await editarConCuentas(
+        id: 'viv-1',
+        direccion: 'Calle 3',
+        residenteId: 'usr-inactivo',
+        residenteNombre: 'Pedro Inactivo',
+        confirmarCambioResidente: true,
+      );
+      expect(inactivo, isA<ResidenteNoAsignable>());
+      expect((await cuentas.buscarPorId('usr-residente'))!.viviendaId, 'viv-1');
+
+      await repositorio.guardar(
+        const Vivienda(
+          id: 'viv-2',
+          numero: '4',
+          direccion: 'Calle 4',
+          estado: EstadoVivienda.disponible,
+        ),
+      );
+      final confirmada = await editarConCuentas(
+        id: 'viv-2',
+        direccion: 'Calle 4',
+        residenteId: 'usr-residente',
+        residenteNombre: 'Luis Residente',
+        confirmarCambioResidente: true,
+      );
+      expect(confirmada, isA<ViviendaActualizada>());
+      expect((await cuentas.buscarPorId('usr-residente'))!.viviendaNumero, '4');
+      expect((await repositorio.buscarPorId('viv-1'))!.residenteId, isNull);
+      expect(
+        (await repositorio.buscarPorId('viv-1'))!.estado,
+        EstadoVivienda.disponible,
+      );
+      expect(
+        (await repositorio.buscarPorId('viv-2'))!.residenteNombre,
+        'Luis Residente',
+      );
+    },
+  );
 }

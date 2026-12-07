@@ -254,4 +254,32 @@ void main() {
     expect(find.text('Completada'), findsOneWidget);
     expect(find.text('Otra Vivienda'), findsNothing);
   });
+
+  testWidgets('editar vivienda reasigna solo a un residente activo', (
+    tester,
+  ) async {
+    await iniciarComoAdmin(tester);
+    await crearVivienda(tester, numero: '101', direccion: 'Calle Uno');
+    await cerrarAviso(tester);
+
+    await tocar(tester, const Key('boton-editar-101'));
+    await tester.tap(find.byKey(const Key('selector-residente')));
+    await tester.pumpAndSettle();
+    expect(find.text('Pedro Inactivo'), findsNothing);
+    await tester.tap(find.text('Luis Residente').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('boton-guardar-vivienda')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('confirmar-cambio-residente')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('confirmar-cambio-residente')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Vivienda actualizada correctamente'), findsWidgets);
+    await cerrarAviso(tester);
+    expect(find.text('Responsable: Luis Residente'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('estado-101'))).data,
+      'Asignada',
+    );
+  });
 }

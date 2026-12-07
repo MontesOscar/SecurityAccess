@@ -63,7 +63,7 @@ class EditarUsuarioViewModel extends ChangeNotifier {
     this.responsable,
   }) : state = EditarUsuarioState(
          rol: usuario.rol,
-         viviendaId: usuario.viviendaId,
+         viviendaId: usuario.estaActivo ? usuario.viviendaId : null,
        );
 
   final EditarUsuario _editar;
@@ -76,7 +76,8 @@ class EditarUsuarioViewModel extends ChangeNotifier {
   static const viviendaNoDisponible = 'La vivienda no está disponible';
 
   bool get cambiaAsignacion {
-    final nuevaVivienda = state.rol == RolUsuario.residente
+    final nuevaVivienda =
+        state.rol == RolUsuario.residente && usuario.estaActivo
         ? state.viviendaId
         : null;
     return usuario.rol != state.rol || usuario.viviendaId != nuevaVivienda;
@@ -147,7 +148,9 @@ class EditarUsuarioViewModel extends ChangeNotifier {
     final errorNombre = ValidacionFormulario.nombre(nombre);
     final errorTelefono = ValidacionFormulario.telefono(telefono);
     final errorVivienda =
-        state.rol == RolUsuario.residente && state.viviendaId == null
+        usuario.estaActivo &&
+            state.rol == RolUsuario.residente &&
+            state.viviendaId == null
         ? viviendaObligatoria
         : null;
     if (errorNombre != null || errorTelefono != null || errorVivienda != null) {
@@ -169,7 +172,7 @@ class EditarUsuarioViewModel extends ChangeNotifier {
       nombre: nombre,
       telefono: telefono,
       rol: state.rol,
-      viviendaId: state.viviendaId,
+      viviendaId: usuario.estaActivo ? state.viviendaId : null,
       confirmarCambioVivienda: confirmarCambioVivienda,
       responsable: responsable,
     );
@@ -179,6 +182,13 @@ class EditarUsuarioViewModel extends ChangeNotifier {
         state = state.copyWith(guardando: false);
         notifyListeners();
         return resultado;
+      case UsuarioInactivoNoAsignable():
+        state = state.copyWith(
+          guardando: false,
+          errorVivienda: UsuarioInactivoNoAsignable.mensaje,
+          limpiarErrores: true,
+        );
+        notifyListeners();
       case ViviendaEdicionObligatoria():
       case ViviendaEdicionNoDisponible():
         state = state.copyWith(

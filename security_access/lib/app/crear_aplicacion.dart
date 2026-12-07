@@ -101,7 +101,11 @@ SecurityAccessApp crearAplicacion({
       navigatorKey: GlobalKey<NavigatorState>(),
       crearVivienda: CrearVivienda(viviendas, auditoria: auditoria),
       consultarViviendas: consultarViviendas,
-      editarVivienda: EditarVivienda(viviendas, auditoria: auditoria),
+      editarVivienda: EditarVivienda(
+        viviendas,
+        usuarios: repositorio,
+        auditoria: auditoria,
+      ),
       cambiarEstadoVivienda: CambiarEstadoVivienda(
         viviendas,
         auditoria: auditoria,

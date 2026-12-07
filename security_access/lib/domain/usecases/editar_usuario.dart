@@ -32,9 +32,18 @@ class EditarUsuario {
       return const DatosEdicionUsuarioInvalidos();
     }
 
+    final viviendaPedida = _vacioANulo(viviendaId);
+    if (!actual.estaActivo &&
+        rol == RolUsuario.residente &&
+        viviendaPedida != null) {
+      return const UsuarioInactivoNoAsignable();
+    }
+
     final esResidente = rol == RolUsuario.residente;
-    final nuevaViviendaId = esResidente ? _vacioANulo(viviendaId) : null;
-    if (esResidente && nuevaViviendaId == null) {
+    final nuevaViviendaId = esResidente && actual.estaActivo
+        ? viviendaPedida
+        : null;
+    if (esResidente && actual.estaActivo && nuevaViviendaId == null) {
       return const ViviendaEdicionObligatoria();
     }
 
